@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "batch_id": "Opus_round1",
+  "proposals": [
+    {
+      "proposal_id": "Opus_mcts_fixedk_restart_enqueue",
+      "rationale": "Run UCT tree search in a single fixed-k pass (k = 3), so it continues to the deadline with periodic restarts. This avoids advancing passes whose automatic simulation budget would be only n_pool * n_branch = 3. Restarts every 64 simulations, instead of the automatic 32, give each tree more evidence before it is discarded. With exp_increase = 1, the rollout horizon grows at restarts from 3 up to an automatic cap of 6. enqueue = 1 admits raw walk states to the queue, so restarts can root at diverse intermediate states rather than only the incumbent. A lower UCT coefficient (1.0) and wider progressive widening (coefficient 1.5) aim to reuse tree statistics on productive rewrite prefixes while still admitting a few more edges per node. A tree limit of 4000 nodes allows larger trees within the 8 GiB limit. Hypothesis: tree reuse with transpositions concentrates rollouts and ROQC below productive rewrite prefixes, giving positive mean paired total-gate gain over the default. Falsified if mean paired total-gate gain is <= 0.",
+      "expected_effects": {
+        "total_gates": "Uncertain. Possible gains where improvements need specific multi-step rewrite prefixes that the tree can revisit. Possible losses if tree and feature bookkeeping cut the number of ROQC-evaluated rollouts.",
+        "cx_gates": "Uncertain. Total-gate acceptance can move CX either way.",
+        "depth": "Uncertain. Depth is not optimized."
+      },
+      "risks": "Node, edge and transposition bookkeeping, plus enqueue duplicate checks, add overhead that may lower useful rollouts on large circuits. Normalized improvement rewards may be small next to the UCT bonus, making selection close to uniform over admitted edges. Restarting every 64 simulations still discards tree evidence, and roots taken from raw queued states may start in worse regions than the incumbent. Larger trees on circuits with thousands of gates raise memory use.",
+      "params": {
+        "fixed_k": 3,
+        "enqueue": 1,
+        "exp_increase": 1
+      },
+      "optimizer": "mcts",
+      "optimizer_params": {
+        "uct_exploration": 1,
+        "widening_coefficient": 1.5,
+        "tree_limit": 4000,
+        "restart_interval": 64
+      }
+    },
+    {
+      "proposal_id": "Opus_qalm_stall_reducing",
+      "rationale": "Start with the default cheap breadth (pool 1, branches 3, k 3) and spend extra breadth or depth only when progress stops. The stall policy escalates pool, then branches, then k after 3 seconds without a committed improvement or escalation, capped at pool 5, branches 5 and k 6. The k cap of 6 stops very long walks late in the budget from eating the remaining rounds. Rewrite sampling gives gate-reducing rules twice the relative weight of neutral and growing rules, which stay available for escaping local minima. The queue score keeps the inherited gates-only weighting. Hypothesis: adaptive escalation plus reducing-biased sampling gives positive mean paired total-gate gain, mainly on larger circuits where default-breadth search stalls well before 60 seconds. Falsified if mean paired total-gate gain is <= 0, or if gains appear only on small circuits that both methods finish improving early.",
+      "expected_effects": {
+        "total_gates": "Positive expected direction on circuits that stall early under default breadth. Near neutral on circuits that keep improving, because escalation only triggers after stalls. Reducing-biased sampling may speed early gains but could make escapes rarer.",
+        "cx_gates": "Uncertain, either direction. Acceptance uses total gates only, so wider late search may find CX cancellations or may accept rewrites that trade single-qubit gates for CX.",
+        "depth": "Uncertain. No depth term is used in queue priority or acceptance."
+      },
+      "risks": "Fully escalated rounds (pool 5 x branches 5 at k up to 6) cost more than an order of magnitude more than default rounds, so late escalation can leave few completed rounds or ROQC calls before the deadline. Stall checks happen at round boundaries, so escalation timing is approximate and can lag on slow rounds. The reducing bias changes rewrite draw order and may lower the rate of growing moves needed to leave local minima.",
+      "params": {},
+      "optimizer": "qalm",
+      "optimizer_params": {
+        "kind": "stall",
+        "stall_s": 3,
+        "max_k": 6,
+        "reducing_weight": 2
+      }
+    },
+    {
+      "proposal_id": "Opus_bandit_local_global_depth",
+      "rationale": "Let discounted UCB split time among local and global rewrite arms, instead of committing to QALM's local walks at the current k. Initially the arm depths are 1, 3 and 6 (min_depth 1, clamped k/2 = 1, k = 3, explicit cap 6). Setting local_only = 0 adds global arms, so the bandit can test whether non-local rewrite sequences pay off. A lower exploration coefficient (0.5) and faster discount (0.9) aim to let it follow recently productive arms within a short run. Hypothesis: adaptive arm selection gives positive mean paired total-gate gain, especially where the most useful walk length differs between circuits. Falsified if mean paired total-gate gain is <= 0. If pulls turn out near-uniform across arms, the reward scale is small next to the bonus, and the result tests diversified sampling rather than adaptation.",
+      "expected_effects": {
+        "total_gates": "Uncertain. Possible gains where depth-6 or global arms escape plateaus that short local walks cannot. Possible losses where time goes to unproductive arms.",
+        "cx_gates": "Uncertain. Global and deeper rewrites may reach CX cancellations across distant wires, but acceptance tracks total gates only.",
+        "depth": "Uncertain. Depth is measured but not optimized."
+      },
+      "risks": "Normalized improvement-per-second rewards may be tiny next to the UCB bonus, making selection close to round-robin, so global and depth-6 arms can waste time on circuits where short local walks suffice. A discount of 0.9 forgets quickly and may chase noisy single improvements. The bandit loop and its queue bookkeeping differ from the default QALM loop, so a loss may come from loop overhead rather than arm choice.",
+      "params": {
+        "local_only": 0
+      },
+      "optimizer": "bandit",
+      "optimizer_params": {
+        "ucb_exploration": 0.5,
+        "discount": 0.9,
+        "max_depth": 6
+      }
+    },
+    {
+      "proposal_id": "Opus_vns_global_fallback",
+      "rationale": "Always shake the current incumbent rather than queued states. Shake depth rises 1, 2, ... up to an automatic cap of 6 (2k with exp_increase = 1 and k = 3), with ROQC after each shake and a reset to depth 1 after any improvement. local_only = 0 with the default global_neighborhood = 1 adds a global fallback after the local trials at each depth. Six trials per neighborhood, instead of the automatic n_pool * n_branch = 3, gives each stochastic shake depth more chances before moving deeper. When a full sweep fails, the advancing pass ends and the next pass starts at k + 1 with a larger cap. Hypothesis: incumbent-focused, systematically deepening search turns more of the 60 seconds into committed improvements than queue-based exploration, giving positive mean paired total-gate gain. Falsified if mean paired total-gate gain is <= 0.",
+      "expected_effects": {
+        "total_gates": "Positive expected direction where improvements lie within a few rewrites plus ROQC of the incumbent. May plateau on circuits that need broader diversification, since search always restarts from the incumbent.",
+        "cx_gates": "Uncertain. Indirect only, because total-gate acceptance can keep or trade CX.",
+        "depth": "Uncertain. Depth is not optimized."
+      },
+      "risks": "Concentrating on one incumbent can trap the search in a basin that only queue diversity would escape. Global trials enumerate more sites and may rarely help on large circuits. Six trials per depth slows the move to deep neighborhoods, so on circuits where only deep shakes help, sweeps may lag the default advancing passes.",
+      "params": {
+        "local_only": 0,
+        "exp_increase": 1
+      },
+      "optimizer": "vns",
+      "optimizer_params": {
+        "trials_per_neighborhood": 6
+      }
+    },
+    {
+      "proposal_id": "Opus_annealing_fixedk_lowtemp",
+      "rationale": "Basin hopping from the post-greedy circuit in a single fixed-k pass, so geometric cooling spans the whole remaining 60 seconds. This avoids many short advancing passes, since the automatic proposals_per_pass would be only n_pool * n_branch = 3. exp_increase = 1 draws proposal lengths uniformly from 1 to 6 (twice k = 3), mixing short exploitative walks with longer escape walks. The derived initial temperature is max(1, 0.01 * best_cost): about 1 gate for circuits under 100 gates and about 3 for a 300-gate circuit. Early on, a basin a few gates worse is sometimes accepted, and cooling to 1% of the start makes the end nearly greedy. cost_mode stays 0 so the internal and ranking objectives agree, and the scored global best is kept apart from the current basin. Hypothesis: controlled acceptance of slightly worse basins escapes local minima where rewrite walk plus ROQC stalls, giving positive mean paired total-gate gain. Falsified if mean paired total-gate gain is <= 0.",
+      "expected_effects": {
+        "total_gates": "Uncertain, with a plausible positive direction on circuits whose default search plateaus. Could be negative if time spent in worse basins outweighs the escapes.",
+        "cx_gates": "Uncertain. Total-gate acceptance can move CX either way.",
+        "depth": "Uncertain. Depth is not optimized."
+      },
+      "risks": "Accepting worse basins spends budget away from the incumbent. Because temperature scales with circuit size, large circuits accept bigger regressions early. Length-6 proposals may often be rejected or exceed the growth cap, wasting attempts. A single fixed pass never advances k beyond the sampled lengths, so circuits needing longer walks may miss improvements that default advancing passes reach.",
+      "params": {
+        "fixed_k": 3,
+        "exp_increase": 1
+      },
+      "optimizer": "annealing",
+      "optimizer_params": {
+        "temperature_scale": 0.01,
+        "cooling_ratio": 0.01
+      }
+    }
+  ]
+}

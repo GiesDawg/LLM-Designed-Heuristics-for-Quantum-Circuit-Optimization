@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "policy_id": "qalm_default_v1",
+  "optimizer": "qalm_artifact_configuration_a",
+  "driver": "test_greedy_k_ablation",
+  "params": {
+    "greedy_k": 2,
+    "n_pool": 1,
+    "n_branch": 3,
+    "repeat_tol": 1.5,
+    "exp_increase": 0,
+    "strictly_reducing": 0,
+    "local_only": 1,
+    "two_way": 0,
+    "fixed_k": 0,
+    "enqueue": 0,
+    "cost_mode": 0
+  },
+  "ecc": "eccset/Nam_5_3_complete_ECC_set.json",
+  "timing_protocol": "shared steady clock after input/ECC load, including greedy preprocessing",
+  "phase1": {
+    "development_budget_s": 10,
+    "historical_failure_recheck_budget_s": 60,
+    "seeds": [0, 1, 2],
+    "workers": 1,
+    "optimizer_threads": 1,
+    "memory_address_space_limit_gib": 8,
+    "telemetry": true,
+    "verification_scope": "saved final circuit; not a within-budget checkpoint",
+    "max_qubits": 20,
+    "full_basis_max_qubits": 8,
+    "full_basis_tolerance": 1e-8,
+    "random_state_probes": 4,
+    "random_state_seed": "1701 + optimizer seed",
+    "strict_overlap_error": 1e-9,
+    "rounding_overlap_error": 1e-6
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "policy_id": "proposal_47f2863ed99092a69be7f0c88937debc17f757aac779b8ef9e5ef24d4e96e734",
+  "split_id": "phase4_train_v1",
+  "max_qubits": 20,
+  "budget_s": 60,
+  "seeds": [
+    0,
+    1
+  ],
+  "params": {
+    "greedy_k": 2,
+    "n_pool": 1,
+    "n_branch": 3,
+    "repeat_tol": 1.2,
+    "exp_increase": 1,
+    "strictly_reducing": 0,
+    "local_only": 0,
+    "two_way": 1,
+    "fixed_k": 3,
+    "enqueue": 0,
+    "cost_mode": 0
+  },
+  "optimizer": "annealing",
+  "optimizer_params": {
+    "initial_temperature": 0.0,
+    "temperature_scale": 0.025,
+    "minimum_temperature": 0.5,
+    "cooling_ratio": 0.005,
+    "proposal_depth": 3,
+    "max_depth": 6,
+    "proposals_per_pass": 0
+  },
+  "policy": {
+    "kind": "default",
+    "stall_s": 2.0,
+    "stop_after_stall_s": 0.0,
+    "max_k": 8,
+    "max_pool": 5,
+    "max_branch": 5,
+    "exploit_every": 1,
+    "restart_on_empty": 0,
+    "gate_weight": 1.0,
+    "cx_weight": 0.0,
+    "depth_weight": 0.0,
+    "age_weight": 0.0,
+    "gain_weight": 0.0,
+    "random_weight": 0.0,
+    "reducing_weight": 1.0,
+    "neutral_weight": 1.0,
+    "growing_weight": 1.0,
+    "cx_site_weight": 1.0,
+    "growth": 0.05
+  },
+  "resources": {
+    "workers": 4,
+    "optimizer_threads": 1,
+    "memory_limit_gib": 8,
+    "watchdog_allowance_s": 60,
+    "verification_timeout_s": 120
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "version": "phase4_family_split_v1",
+  "files": {
+    "benchmarks/family_groups_v1.json": "ea31dc00dbf09ffac8eafb6447be466d577fd109f27236023ab600fe464cef26",
+    "benchmarks/inventory_v1.json": "3f822325cdd895e5cfb2b4d4accee03e83d24b898b2abec2eb9aa1a3257ca5fa",
+    "benchmarks/split_summary_v1.json": "a83a048c7f8e8a8219e8cee8770b9414121e3f84b72fedd7848a9bec2bccd573",
+    "benchmarks/manifests/phase4_train_v1.json": "6ed34f2805ceb723234412c59731c0efdb4ca56887b44050ada298ba4b309ae3",
+    "benchmarks/manifests/phase4_validation_v1.json": "f5b3bd287ca0ec15537c63887fa05e913f282604c426926f4bfa73e445f80eb5",
+    "benchmarks/manifests/phase4_test_v1.json": "4f5c57b8032fca7a52278840c8c205a68782c7d131be2e4ba5291e91e50ea94f",
+    "benchmarks/manifests/phase4_smoke_v1.json": "b6c2a5981decf6c8992882388443a3046f794cbaa7fbc69cf9ca3aa4eca4081f",
+    "benchmarks/manifests/phase4_screen_v1.json": "3aa8dc4a8196251de74c71ad24c5ff21138b09c6393e04deb829bc6890a35cec"
+  }
+}

@@ -1,0 +1,23 @@
+# Earlier standalone course checkout, retained locally for reference.
+/qalm-course/
+
+# Local experiment outputs and environment records.
+/local_results/
+
+# Local Python, Rust, and CMake build products.
+**/.venv/
+**/__pycache__/
+**/target/
+**/build/
+**/build-*/
+**/build_non_conda/
+**/cmake-build-*/
+
+# Private runtime records and editor state.
+*.log
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.pytest_cache/

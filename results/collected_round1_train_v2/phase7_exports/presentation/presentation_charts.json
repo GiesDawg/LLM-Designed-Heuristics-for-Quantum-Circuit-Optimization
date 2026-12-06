@@ -1,0 +1,135 @@
+{
+  "source_analysis_sha256": "041b2e653e77f0e430049be1674fdfebb93aba4c47348da535a575ff1fb74bb8",
+  "circuits": 150,
+  "retained_cases_per_method": 297,
+  "methods": 15,
+  "aspect_ratio": "16:9",
+  "charts": [
+    {
+      "metric": "gate",
+      "png": "local_results/heuristic_search/collected_round1_train_v2/phase7_exports/presentation/mean_gate_reduction_vs_qalm_60s_presentation.png",
+      "axis_limits_pct": [
+        -1.75,
+        1.75
+      ],
+      "ranking": [
+        "Sol_annealing_cool_local_basins",
+        "Neon_qalm_static_twoway",
+        "Neon_annealing_multiscale_hop",
+        "Neon_bandit_ducb_adaptive",
+        "Opus_annealing_fixedk_lowtemp",
+        "Opus_bandit_local_global_depth",
+        "Opus_qalm_stall_reducing",
+        "Sol_bandit_selective_global",
+        "Sol_mcts_delayed_widening",
+        "Opus_mcts_fixedk_restart_enqueue",
+        "Neon_vns_hybrid_escape",
+        "Sol_vns_short_global_sweep",
+        "Neon_qalm_stall_guided",
+        "Sol_qalm_narrow_static",
+        "Opus_vns_global_fallback"
+      ],
+      "values_pct": [
+        1.4236584127203573,
+        1.2984910285188322,
+        1.0105378573638415,
+        0.7731319069382419,
+        0.706800089117481,
+        0.02255612293814384,
+        -0.13374510866342448,
+        -0.18641430628551478,
+        -0.2669742503619534,
+        -0.4605562639268844,
+        -0.4904270128194548,
+        -0.6218050148731248,
+        -0.665882800356488,
+        -0.894874950961505,
+        -1.055938243901122
+      ]
+    },
+    {
+      "metric": "cnot",
+      "png": "local_results/heuristic_search/collected_round1_train_v2/phase7_exports/presentation/mean_cnot_reduction_vs_qalm_60s_presentation.png",
+      "axis_limits_pct": [
+        -2.5,
+        2.5
+      ],
+      "ranking": [
+        "Sol_annealing_cool_local_basins",
+        "Opus_annealing_fixedk_lowtemp",
+        "Neon_annealing_multiscale_hop",
+        "Neon_qalm_static_twoway",
+        "Neon_bandit_ducb_adaptive",
+        "Opus_bandit_local_global_depth",
+        "Opus_qalm_stall_reducing",
+        "Sol_mcts_delayed_widening",
+        "Sol_bandit_selective_global",
+        "Opus_mcts_fixedk_restart_enqueue",
+        "Neon_vns_hybrid_escape",
+        "Sol_vns_short_global_sweep",
+        "Neon_qalm_stall_guided",
+        "Sol_qalm_narrow_static",
+        "Opus_vns_global_fallback"
+      ],
+      "values_pct": [
+        2.058096157628278,
+        1.6631102839890248,
+        1.2972630976868138,
+        0.9343956207373203,
+        0.6635989262830155,
+        -0.3967978173449816,
+        -0.3976428919552915,
+        -0.8310992612761349,
+        -0.9151918687213408,
+        -1.0382233567968329,
+        -1.4068545758086566,
+        -1.5128012258482755,
+        -1.635848455561957,
+        -1.835097261130198,
+        -2.0861993305495554
+      ]
+    },
+    {
+      "metric": "depth",
+      "png": "local_results/heuristic_search/collected_round1_train_v2/phase7_exports/presentation/mean_depth_reduction_vs_qalm_60s_presentation.png",
+      "axis_limits_pct": [
+        -1.5,
+        1.5
+      ],
+      "ranking": [
+        "Neon_qalm_static_twoway",
+        "Opus_bandit_local_global_depth",
+        "Opus_qalm_stall_reducing",
+        "Sol_annealing_cool_local_basins",
+        "Sol_mcts_delayed_widening",
+        "Opus_mcts_fixedk_restart_enqueue",
+        "Opus_annealing_fixedk_lowtemp",
+        "Neon_bandit_ducb_adaptive",
+        "Sol_qalm_narrow_static",
+        "Sol_bandit_selective_global",
+        "Neon_vns_hybrid_escape",
+        "Neon_annealing_multiscale_hop",
+        "Sol_vns_short_global_sweep",
+        "Neon_qalm_stall_guided",
+        "Opus_vns_global_fallback"
+      ],
+      "values_pct": [
+        0.5248785193397394,
+        0.05474568181605813,
+        -0.07957113746541739,
+        -0.14839645043290417,
+        -0.16708815905319443,
+        -0.23958983834590822,
+        -0.29458706915172406,
+        -0.5505605262416341,
+        -0.6352135212718093,
+        -0.7621978352556189,
+        -0.9740692687366495,
+        -1.0059937949685345,
+        -1.0090340151675126,
+        -1.0377337071446229,
+        -1.1282981691231462
+      ]
+    }
+  ]
+}

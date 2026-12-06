@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "policy_id": "phase3_default_v1",
+  "split_id": "phase1_development_v1",
+  "max_qubits": 20,
+  "budget_s": 60,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "params": {
+    "greedy_k": 2,
+    "n_pool": 1,
+    "n_branch": 3,
+    "repeat_tol": 1.5,
+    "exp_increase": 0,
+    "strictly_reducing": 0,
+    "local_only": 1,
+    "two_way": 0,
+    "fixed_k": 0,
+    "enqueue": 0,
+    "cost_mode": 0
+  },
+  "resources": {
+    "workers": 1,
+    "optimizer_threads": 1,
+    "memory_limit_gib": 8,
+    "watchdog_allowance_s": 60,
+    "verification_timeout_s": 120
+  },
+  "policy": {
+    "kind": "default"
+  }
+}

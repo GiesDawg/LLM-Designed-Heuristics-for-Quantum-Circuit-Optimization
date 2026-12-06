@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "version": "top4_extension_train_300s_v1",
+  "driver_source_sha256": "39d71aeb7e56b98982f4b33c20b3fcf8e50f90bf9f4279b9dc0d015a194969ff",
+  "source_campaign": "local_results/heuristic_search/collected_round1_train_v2",
+  "prior_campaign": "local_results/heuristic_search/final_showdown_train_300s_v1",
+  "binary": "local_results/phase4/frozen_proposal_v2/test_greedy_k_ablation",
+  "summary": {
+    "circuits": 150,
+    "new_methods": 4,
+    "reused_methods": 2,
+    "new_jobs": 1200,
+    "reused_jobs": 600,
+    "combined_jobs": 1800,
+    "seeds": [
+      0,
+      1
+    ],
+    "workers": 4,
+    "budget_s": 300,
+    "new_optimization_work_s": 360000,
+    "ideal_new_wall_hours": 25,
+    "prior_observed_wall_hours": 12.736452685280554,
+    "historically_scaled_new_wall_hours": 25.472905370561108,
+    "estimated_wall_hours": [
+      26,
+      28
+    ]
+  },
+  "reporting_rule": "exclude failed circuit/seed blocks from all six methods; no penalties",
+  "objective": "mean_seed_averaged_circuit_total_gain",
+  "scope": "same 150 training circuits; existing QALM/Sol measured in the prior batch",
+  "assets_sha256": {
+    "selection.json": "c11347af21da21b73001fa0b6c9d5ecc99d5b6bf1b75a40ef148ad8fe8b0932c",
+    "source_manifest.json": "6ed34f2805ceb723234412c59731c0efdb4ca56887b44050ada298ba4b309ae3",
+    "manifest.json": "5edf5c2315144e64026fa874c0ebdaaca7fa3b22db9d036ef242fde062a82244",
+    "configs/phase3_default_v1.json": "7f6fbc8d275e15295ebd498e3eba5ceda165e4b9b40fe032d1051391dbf89a99",
+    "configs/proposal_8fd95b5d6dee2505cc4475f552ef6a7636473b7983f1c3268fc5d2aeb902c0d4.json": "ea5ae065bfd03df48c09d57d827f6052b626601f6e58026620faea7a37d914c6",
+    "configs/proposal_317c9cea82bde0237c56d4894400e07c87891198600d8ac42c7e82ef2530d018.json": "a01a8887c645d91a40a233ba0161979ede8f52aa55b2e09e732f8f1d50759f4d",
+    "configs/proposal_47f2863ed99092a69be7f0c88937debc17f757aac779b8ef9e5ef24d4e96e734.json": "d115d68f9bb4116d465a162c33d282d16f49f7cb95e9c29942d0944b220972ab",
+    "configs/proposal_582d015a8d76211efa0df61b3ad43b706bb92cd1a4b531d2eccbd68e23f81acb.json": "43a64a8aa14f38218a3e97946eda9b5490f69f8d8fbd23efad56c7ac738dcbce",
+    "configs/proposal_f871afa90bdfc5bcd606980d924c7b923f787faff998a3dc9d6d61df42741b49.json": "49a1254f288e6ce4e219eff45f9af7a12bdbe67743da3e6de82e0fa75924041f",
+    "evaluation/evaluation_plan.json": "73a0842244dc10ce355818ac38d03848ee83d2d40ffaf37db2733ff854f39820"
+  }
+}

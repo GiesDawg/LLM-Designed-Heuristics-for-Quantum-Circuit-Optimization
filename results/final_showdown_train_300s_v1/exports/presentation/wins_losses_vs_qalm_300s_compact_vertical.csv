@@ -1,0 +1,4 @@
+metric,label,wins,losses,ties,circuits
+total,Gates,80,16,54,150
+cx,CNOTs,75,17,58,150
+depth,Depth,59,42,49,150

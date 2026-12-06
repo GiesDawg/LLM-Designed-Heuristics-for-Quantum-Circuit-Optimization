@@ -1,0 +1,88 @@
+{
+  "comparison_sha256": "c5d2cfa887c83197af7bf3ade579abd8d5a4b0580b96006ad84f0696cc2b9710",
+  "evaluation_sha256": "65ed1964169b459495bfbbaa756e363de0a2e4b060280e97c9ce180c2575ffe1",
+  "heuristic": "Sol_annealing_cool_local_basins",
+  "policy_id": "proposal_8fd95b5d6dee2505cc4475f552ef6a7636473b7983f1c3268fc5d2aeb902c0d4",
+  "budget_s": 300,
+  "circuits": 150,
+  "paired_cases": 300,
+  "seeds": [
+    0,
+    1
+  ],
+  "retained_seed_counts_per_circuit": [
+    2
+  ],
+  "excluded_cases": 0,
+  "aggregation": "Mean paired normalized reductions across seeds within each circuit, then equally across circuits.",
+  "reduction_formula": "100 * (QALM - heuristic) / max(QALM, 1)",
+  "selection": "Top heuristic by mean gate reduction in the prior 60-second batch; evaluated against QALM at 300 seconds.",
+  "metrics": [
+    {
+      "metric": "total",
+      "label": "Mean Gate Reduction",
+      "mean_reduction_pct": 2.196182055443322
+    },
+    {
+      "metric": "cx",
+      "label": "Mean CNOT Reduction",
+      "mean_reduction_pct": 3.4584677576674325
+    },
+    {
+      "metric": "depth",
+      "label": "Mean Depth Reduction",
+      "mean_reduction_pct": -1.4320635233041188
+    }
+  ],
+  "chart": "nine-column leaderboard table matching the supplied reference",
+  "columns": [
+    "Rank",
+    "Heuristic",
+    "Optimizer",
+    "Mean Gate Gain\n(Still the primary ranker)",
+    "Mean CX Gain",
+    "Mean Depth Gain",
+    "Wins",
+    "Losses",
+    "Ties"
+  ],
+  "rows": [
+    {
+      "rank": 1,
+      "heuristic": "Sol_annealing_cool_local_basins",
+      "optimizer": "annealing",
+      "mean_gate_gain_pct": 2.196182055443322,
+      "mean_cx_gain_pct": 3.4584677576674325,
+      "mean_depth_gain_pct": -1.4320635233041188,
+      "wins": 80,
+      "losses": 16,
+      "ties": 54
+    },
+    {
+      "rank": 2,
+      "heuristic": "QALM Baseline",
+      "optimizer": "qalm",
+      "mean_gate_gain_pct": 0.0,
+      "mean_cx_gain_pct": 0.0,
+      "mean_depth_gain_pct": 0.0,
+      "wins": null,
+      "losses": null,
+      "ties": null
+    }
+  ],
+  "tie_tolerance": 1e-12,
+  "ranking": "Mean total-gate gain relative to QALM; exact ties share rank.",
+  "outcomes": "Circuit wins/losses/ties use seed-averaged paired total-gate gains versus QALM.",
+  "baseline_outcomes": "Not applicable: QALM is the reference, not a self-comparison.",
+  "config_sha256": "ea5ae065bfd03df48c09d57d827f6052b626601f6e58026620faea7a37d914c6",
+  "png_pixels": [
+    3840,
+    1152
+  ],
+  "export_sha256": {
+    ".png": "0f0bc8722a43c40c78496e8dd8af7a43bfab8adae0684e3e1316c52fe6f0d814",
+    ".svg": "0cd1338bdbf541ab79ec68ce1c8698a2507b928d2a8ea00bd55de4500635b509",
+    ".pdf": "4c1bbdeb18c49b9760bb0422e57f75134808ad4e33dc66ba4eb1c964d62a5d75",
+    ".csv": "a224204a6b0175cf2ebbcc94d45f77c06877eef8a0d511a3e6b011a7084c75a6"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "comparison_sha256": "c5d2cfa887c83197af7bf3ade579abd8d5a4b0580b96006ad84f0696cc2b9710",
+  "evaluation_sha256": "65ed1964169b459495bfbbaa756e363de0a2e4b060280e97c9ce180c2575ffe1",
+  "heuristic": "Sol_annealing_cool_local_basins",
+  "policy_id": "proposal_8fd95b5d6dee2505cc4475f552ef6a7636473b7983f1c3268fc5d2aeb902c0d4",
+  "budget_s": 300,
+  "circuits": 150,
+  "paired_cases": 300,
+  "seeds": [
+    0,
+    1
+  ],
+  "retained_seed_counts_per_circuit": [
+    2
+  ],
+  "excluded_cases": 0,
+  "aggregation": "Mean paired normalized reductions across seeds within each circuit, then equally across circuits.",
+  "reduction_formula": "100 * (QALM - heuristic) / max(QALM, 1)",
+  "selection": "Top heuristic by mean gate reduction in the prior 60-second batch; evaluated against QALM at 300 seconds.",
+  "metrics": [
+    {
+      "metric": "total",
+      "label": "Mean Gate Reduction",
+      "mean_reduction_pct": 2.196182055443322
+    },
+    {
+      "metric": "cx",
+      "label": "Mean CNOT Reduction",
+      "mean_reduction_pct": 3.4584677576674325
+    },
+    {
+      "metric": "depth",
+      "label": "Mean Depth Reduction",
+      "mean_reduction_pct": -1.4320635233041188
+    }
+  ],
+  "chart": "wins and losses by metric",
+  "layout": "compact portrait 4:5",
+  "png_pixels": [
+    2160,
+    2700
+  ],
+  "axis_limits_circuits": [
+    -100,
+    100
+  ],
+  "tie_tolerance": 1e-12,
+  "counts": [
+    {
+      "metric": "total",
+      "label": "Gates",
+      "wins": 80,
+      "losses": 16,
+      "ties": 54,
+      "circuits": 150
+    },
+    {
+      "metric": "cx",
+      "label": "CNOTs",
+      "wins": 75,
+      "losses": 17,
+      "ties": 58,
+      "circuits": 150
+    },
+    {
+      "metric": "depth",
+      "label": "Depth",
+      "wins": 59,
+      "losses": 42,
+      "ties": 49,
+      "circuits": 150
+    }
+  ],
+  "export_sha256": {
+    ".png": "2d1c2fa0212617729f413d1e209910bc590e1bc92a04bee0140ff8d2453a9c1a",
+    ".svg": "943e40e8051625029d522a41abc2552df0e885babef65664a9ca9a40473c3163",
+    ".pdf": "30329225a4be2573c3d9d2b1d14be3a685cd7494630eda3592835451a3e0771b",
+    ".csv": "184828ee9a8a5947223b036f5e8488f156912c6c935c492cb5094e651895c728"
+  }
+}

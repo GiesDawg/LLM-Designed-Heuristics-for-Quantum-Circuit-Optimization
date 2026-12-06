@@ -1,0 +1,11 @@
+# Preserve the imported artifact's exact upstream bytes on Windows and Linux.
+/qalm-course-artifact/** -text
+# Frozen benchmark metadata is addressed by byte hashes across Windows/WSL/Linux.
+/benchmarks/*.json -text
+/benchmarks/manifests/phase4_*.json -text
+# Preserve archived results, frozen configuration hashes, and provenance bytes.
+/results/** -text
+
+# Retain the original LLM submissions without checkout-time normalization.
+/configs/heuristics/*_round1.json -text
+/proposals/collected_round1.json -text

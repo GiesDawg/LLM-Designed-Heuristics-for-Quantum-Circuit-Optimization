@@ -1,0 +1,608 @@
+{
+  "schema_version": 1,
+  "suite_id": "phase4_test_v1",
+  "purpose": "sealed until final evaluation",
+  "selection": "phase4_family_split_v1; explicit family map; exact hash deduplication; no outcome-based selection",
+  "circuits": [
+    {
+      "name": "ae_nativegates_ibm_tket_8",
+      "path": "benchmarks/guoq_nam_rz/ae_nativegates_ibm_tket_8.qasm",
+      "sha256": "5ed3acb350ba8d793d89f4988bb3e0e9e08430efcd8d763653199a9b9795de78",
+      "n_qubits": 8,
+      "total": 2310,
+      "cx": 56,
+      "suite": "S248",
+      "family_group": "amplitude_estimation"
+    },
+    {
+      "name": "qe_qft_4",
+      "path": "benchmarks/guoq_nam_rz/qe_qft_4.qasm",
+      "sha256": "81a4b47104dc406ee50cdca4906506b8c3b42cf2bacb6b75eb4cde5efb18a833",
+      "n_qubits": 5,
+      "total": 423,
+      "cx": 27,
+      "suite": "S248",
+      "family_group": "fourier_transform"
+    },
+    {
+      "name": "qe_qft_5",
+      "path": "benchmarks/guoq_nam_rz/qe_qft_5.qasm",
+      "sha256": "63dc250586e1d4d70e9752c20e9edd142fb6a5b2d024f78e7a385466c14c64d1",
+      "n_qubits": 5,
+      "total": 659,
+      "cx": 38,
+      "suite": "S248",
+      "family_group": "fourier_transform"
+    },
+    {
+      "name": "qft_10_quest",
+      "path": "benchmarks/guoq_nam_rz/qft_10_quest.qasm",
+      "sha256": "ee081890f8035df8618c64deb12ecd38b1f421875d246774bcbd795bdb5de4fa",
+      "n_qubits": 10,
+      "total": 401,
+      "cx": 216,
+      "suite": "S248",
+      "family_group": "fourier_transform"
+    },
+    {
+      "name": "qft_20",
+      "path": "benchmarks/guoq_nam_rz/qft_20.qasm",
+      "sha256": "5a53f24db926db62f48633bf1315d913e682b8786fdf9b1cbabda2c5c86816b3",
+      "n_qubits": 20,
+      "total": 5610,
+      "cx": 380,
+      "suite": "S248",
+      "family_group": "fourier_transform"
+    },
+    {
+      "name": "qft_5",
+      "path": "benchmarks/guoq_nam_rz/qft_5.qasm",
+      "sha256": "ddf64b0f40058fe7179aae150f765d2d7070c54a6bb1f4b3a7331fada993a61b",
+      "n_qubits": 5,
+      "total": 348,
+      "cx": 33,
+      "suite": "S248",
+      "family_group": "fourier_transform"
+    },
+    {
+      "name": "qft_nativegates_ibm_tket_8",
+      "path": "benchmarks/guoq_nam_rz/qft_nativegates_ibm_tket_8.qasm",
+      "sha256": "502f9bdd0958cfd32a11db636c6f114a822206a0c88bbfe3d215e18ff1a57ac7",
+      "n_qubits": 8,
+      "total": 2574,
+      "cx": 68,
+      "suite": "S248",
+      "family_group": "fourier_transform"
+    },
+    {
+      "name": "qftentangled_nativegates_ibm_tket_8",
+      "path": "benchmarks/guoq_nam_rz/qftentangled_nativegates_ibm_tket_8.qasm",
+      "sha256": "25674d57db7d19e604022605b1601a45c4f88ac36c5d17e9d25dd27e55d554e8",
+      "n_qubits": 8,
+      "total": 2853,
+      "cx": 75,
+      "suite": "S248",
+      "family_group": "fourier_transform"
+    },
+    {
+      "name": "ground_state_estimation_10",
+      "path": "benchmarks/guoq_nam_rz/ground_state_estimation_10.qasm",
+      "sha256": "dca7fd6516e6428d6e90c7979996e81dd0f4307dafaf9cdf0fb99e5818ff2294",
+      "n_qubits": 16,
+      "total": 390180,
+      "cx": 154209,
+      "suite": "S248",
+      "family_group": "ground_state_estimation"
+    },
+    {
+      "name": "hlf_10",
+      "path": "benchmarks/guoq_nam_rz/hlf_10.qasm",
+      "sha256": "06e3b81f8640be021807d94ecbbd91f598fedb8bc18a214e3d35e3f6121a1cc7",
+      "n_qubits": 10,
+      "total": 161,
+      "cx": 56,
+      "suite": "S248",
+      "family_group": "hidden_linear_function"
+    },
+    {
+      "name": "hlf_5",
+      "path": "benchmarks/guoq_nam_rz/hlf_5.qasm",
+      "sha256": "2c824476f6eb6d54267402901703629f1b5702a7fd7e711df12ae5d3ef90db5e",
+      "n_qubits": 5,
+      "total": 95,
+      "cx": 14,
+      "suite": "S248",
+      "family_group": "hidden_linear_function"
+    },
+    {
+      "name": "hwb4_49",
+      "path": "benchmarks/guoq_nam_rz/hwb4_49.qasm",
+      "sha256": "fcbebacf8d1cca97792f10fb0c24e536a39ec72edccaaa44d73c9aaa39518f6f",
+      "n_qubits": 16,
+      "total": 345,
+      "cx": 107,
+      "suite": "S248",
+      "family_group": "hidden_weighted_bit"
+    },
+    {
+      "name": "hwb5_53",
+      "path": "benchmarks/guoq_nam_rz/hwb5_53.qasm",
+      "sha256": "2a8ae4bb30f4cf32fcb7f6969d8f8187df40a5231a45e82d161ce84f2bcfd298",
+      "n_qubits": 16,
+      "total": 1992,
+      "cx": 598,
+      "suite": "S248",
+      "family_group": "hidden_weighted_bit"
+    },
+    {
+      "name": "hwb6",
+      "path": "benchmarks/guoq_nam_rz/hwb6.qasm",
+      "sha256": "04bbc2a3708d7aa1ef9572d162930deaa570060c87cc7837822f7d046246778f",
+      "n_qubits": 7,
+      "total": 491,
+      "cx": 116,
+      "suite": "S248",
+      "family_group": "hidden_weighted_bit"
+    },
+    {
+      "name": "hwb6_56",
+      "path": "benchmarks/guoq_nam_rz/hwb6_56.qasm",
+      "sha256": "63224f0c071f40a1a9cdee21c7782a94fa59aa54d322957b1335e5c7a310e75e",
+      "n_qubits": 16,
+      "total": 10075,
+      "cx": 2952,
+      "suite": "S248",
+      "family_group": "hidden_weighted_bit"
+    },
+    {
+      "name": "hwb7_59",
+      "path": "benchmarks/guoq_nam_rz/hwb7_59.qasm",
+      "sha256": "2e356db00941c279f7fc01348117c8f06a08a563168cf1c27c7e29046a9b106a",
+      "n_qubits": 16,
+      "total": 36555,
+      "cx": 10681,
+      "suite": "S248",
+      "family_group": "hidden_weighted_bit"
+    },
+    {
+      "name": "hwb8_113",
+      "path": "benchmarks/guoq_nam_rz/hwb8_113.qasm",
+      "sha256": "fb281102be53eedadcedd140328d4cf090441baedf85eb55fd197df620f64e39",
+      "n_qubits": 16,
+      "total": 104068,
+      "cx": 30372,
+      "suite": "S248",
+      "family_group": "hidden_weighted_bit"
+    },
+    {
+      "name": "hwb9_119",
+      "path": "benchmarks/guoq_nam_rz/hwb9_119.qasm",
+      "sha256": "2ae7acdc5d4700e963eca87af7d8b01171cb9e53423f46d487146332693571db",
+      "n_qubits": 16,
+      "total": 311615,
+      "cx": 90955,
+      "suite": "S248",
+      "family_group": "hidden_weighted_bit"
+    },
+    {
+      "name": "qpeexact_nativegates_ibm_tket_8",
+      "path": "benchmarks/guoq_nam_rz/qpeexact_nativegates_ibm_tket_8.qasm",
+      "sha256": "392602e5875bc378ab6813353d2ae89932f3386945443f54abcc25155a13501b",
+      "n_qubits": 8,
+      "total": 2471,
+      "cx": 64,
+      "suite": "S248",
+      "family_group": "phase_estimation"
+    },
+    {
+      "name": "qpeinexact_nativegates_ibm_tket_8",
+      "path": "benchmarks/guoq_nam_rz/qpeinexact_nativegates_ibm_tket_8.qasm",
+      "sha256": "183a94af58ea1c5bd388c15f39505f8d8ae3efcc2c55b3a1038f8521a1b1a4de",
+      "n_qubits": 8,
+      "total": 2531,
+      "cx": 65,
+      "suite": "S248",
+      "family_group": "phase_estimation"
+    },
+    {
+      "name": "qgan_nativegates_ibm_tket_8",
+      "path": "benchmarks/guoq_nam_rz/qgan_nativegates_ibm_tket_8.qasm",
+      "sha256": "beda6a5270030d092333effdf4d1616a7014cca1ef002b386d1bb41b7528e09b",
+      "n_qubits": 8,
+      "total": 928,
+      "cx": 28,
+      "suite": "S248",
+      "family_group": "quantum_gan"
+    },
+    {
+      "name": "alu-bdd_288",
+      "path": "benchmarks/guoq_nam_rz/alu-bdd_288.qasm",
+      "sha256": "00d68d4a9336ad88287331ac6848c59e5efff620e51c2eb434678845e6fc1b47",
+      "n_qubits": 16,
+      "total": 132,
+      "cx": 38,
+      "suite": "S248",
+      "family_group": "reversible_alu"
+    },
+    {
+      "name": "alu-v0_26",
+      "path": "benchmarks/guoq_nam_rz/alu-v0_26.qasm",
+      "sha256": "3cb12bfe79cb31e882a07ccb9685731edbbb9f8ee7ecabc2709c87548a6dfd7c",
+      "n_qubits": 16,
+      "total": 132,
+      "cx": 38,
+      "suite": "S248",
+      "family_group": "reversible_alu"
+    },
+    {
+      "name": "alu-v0_27",
+      "path": "benchmarks/guoq_nam_rz/alu-v0_27.qasm",
+      "sha256": "a0c505afe005f86c208756fd35fc2d59dfc47318a16ef79ff84830817a8fa35a",
+      "n_qubits": 16,
+      "total": 60,
+      "cx": 17,
+      "suite": "S248",
+      "family_group": "reversible_alu"
+    },
+    {
+      "name": "alu-v1_28",
+      "path": "benchmarks/guoq_nam_rz/alu-v1_28.qasm",
+      "sha256": "a4374471278d950bc1fcd0a06f7f3ffe5478199236b89075d00649763c3cd400",
+      "n_qubits": 16,
+      "total": 61,
+      "cx": 18,
+      "suite": "S248",
+      "family_group": "reversible_alu"
+    },
+    {
+      "name": "alu-v1_29",
+      "path": "benchmarks/guoq_nam_rz/alu-v1_29.qasm",
+      "sha256": "7b5675a04dce8f67f0cd2e6a1887e7529c34cfaee8ab02457ac7597f42d06d5f",
+      "n_qubits": 16,
+      "total": 69,
+      "cx": 17,
+      "suite": "S248",
+      "family_group": "reversible_alu"
+    },
+    {
+      "name": "alu-v2_30",
+      "path": "benchmarks/guoq_nam_rz/alu-v2_30.qasm",
+      "sha256": "ec6746bd520e1f91cd37b3670996ee77f70be483ff9d4bd21b5f04ef12ae08e9",
+      "n_qubits": 16,
+      "total": 768,
+      "cx": 223,
+      "suite": "S248",
+      "family_group": "reversible_alu"
+    },
+    {
+      "name": "alu-v2_31",
+      "path": "benchmarks/guoq_nam_rz/alu-v2_31.qasm",
+      "sha256": "652a9a3b1967ed58714553dab5e4e4a0d31349cdab8b5817e5236078a3813216",
+      "n_qubits": 16,
+      "total": 683,
+      "cx": 198,
+      "suite": "S248",
+      "family_group": "reversible_alu"
+    },
+    {
+      "name": "alu-v2_32",
+      "path": "benchmarks/guoq_nam_rz/alu-v2_32.qasm",
+      "sha256": "dd015e39115fae6c63f202a53061bfd8dbee057bb0bc0655b717745c7dab804e",
+      "n_qubits": 16,
+      "total": 251,
+      "cx": 72,
+      "suite": "S248",
+      "family_group": "reversible_alu"
+    },
+    {
+      "name": "alu-v2_33",
+      "path": "benchmarks/guoq_nam_rz/alu-v2_33.qasm",
+      "sha256": "98677f3f214ac5b24088c5b6a601e939940b762c2b154d6283b4ad0842ace1e6",
+      "n_qubits": 16,
+      "total": 69,
+      "cx": 17,
+      "suite": "S248",
+      "family_group": "reversible_alu"
+    },
+    {
+      "name": "alu-v3_34",
+      "path": "benchmarks/guoq_nam_rz/alu-v3_34.qasm",
+      "sha256": "9b2dbe0c53f26a6ad2283ed9a7843f4e2f6a36a2e31d14f3b4f0ebdb2a028298",
+      "n_qubits": 16,
+      "total": 84,
+      "cx": 24,
+      "suite": "S248",
+      "family_group": "reversible_alu"
+    },
+    {
+      "name": "alu-v3_35",
+      "path": "benchmarks/guoq_nam_rz/alu-v3_35.qasm",
+      "sha256": "ef6ea9104635f302491b4e67b86de914a1a9781de630d3cdfc74496f8b977f1d",
+      "n_qubits": 16,
+      "total": 61,
+      "cx": 18,
+      "suite": "S248",
+      "family_group": "reversible_alu"
+    },
+    {
+      "name": "alu-v4_36",
+      "path": "benchmarks/guoq_nam_rz/alu-v4_36.qasm",
+      "sha256": "b2873f16e562b74870cb5a93204acf5c1a721d625e32a2a6fad6107a20338a63",
+      "n_qubits": 16,
+      "total": 179,
+      "cx": 51,
+      "suite": "S248",
+      "family_group": "reversible_alu"
+    },
+    {
+      "name": "alu-v4_37",
+      "path": "benchmarks/guoq_nam_rz/alu-v4_37.qasm",
+      "sha256": "e82e7ae63c38556988058b815c6a2892678ab0f6ec1dfec56a1a4f92b826ba52",
+      "n_qubits": 16,
+      "total": 61,
+      "cx": 18,
+      "suite": "S248",
+      "family_group": "reversible_alu"
+    },
+    {
+      "name": "mini-alu_167",
+      "path": "benchmarks/guoq_nam_rz/mini-alu_167.qasm",
+      "sha256": "155cacba8a22d3e52785dfd8ca0a412c3af46a7898d0501c6911623915bf32d8",
+      "n_qubits": 16,
+      "total": 432,
+      "cx": 126,
+      "suite": "S248",
+      "family_group": "reversible_alu"
+    },
+    {
+      "name": "mini_alu_305",
+      "path": "benchmarks/guoq_nam_rz/mini_alu_305.qasm",
+      "sha256": "4f43509623c673984011b16d893911b9dec8661ce79463f214dc6c7b0bba3672",
+      "n_qubits": 16,
+      "total": 301,
+      "cx": 77,
+      "suite": "S248",
+      "family_group": "reversible_alu"
+    },
+    {
+      "name": "ham15-high",
+      "path": "benchmarks/guoq_nam_rz/ham15-high.qasm",
+      "sha256": "13c73ddb229d03310c1f1a34aded02fff815e1b1cb1c5a5d3ae86003a4f32922",
+      "n_qubits": 20,
+      "total": 7498,
+      "cx": 2149,
+      "suite": "S248",
+      "family_group": "reversible_hamming"
+    },
+    {
+      "name": "ham15-low",
+      "path": "benchmarks/guoq_nam_rz/ham15-low.qasm",
+      "sha256": "f03feab9132a3bc2c73366633651aab74d154a717788b53d506cb6969390c678",
+      "n_qubits": 17,
+      "total": 713,
+      "cx": 236,
+      "suite": "S248",
+      "family_group": "reversible_hamming"
+    },
+    {
+      "name": "ham15-med",
+      "path": "benchmarks/guoq_nam_rz/ham15-med.qasm",
+      "sha256": "bc5f7212a4d5e615b6143f8c5e4cfd2b71a4eaae692ab2bb3ceb165a66f01e1c",
+      "n_qubits": 17,
+      "total": 1907,
+      "cx": 534,
+      "suite": "S248",
+      "family_group": "reversible_hamming"
+    },
+    {
+      "name": "ham15_107",
+      "path": "benchmarks/guoq_nam_rz/ham15_107.qasm",
+      "sha256": "bbd99ace7eb2a451d71f610b265f9ea934b608788462e3ab6e7fb4a8db89e13c",
+      "n_qubits": 16,
+      "total": 13123,
+      "cx": 3858,
+      "suite": "S248",
+      "family_group": "reversible_hamming"
+    },
+    {
+      "name": "ham3_102",
+      "path": "benchmarks/guoq_nam_rz/ham3_102.qasm",
+      "sha256": "60da60f2078fa556ffc3c6bad987fdcd2cb3a143228c59876782e1c79552b1a6",
+      "n_qubits": 16,
+      "total": 28,
+      "cx": 11,
+      "suite": "S248",
+      "family_group": "reversible_hamming"
+    },
+    {
+      "name": "ham7_104",
+      "path": "benchmarks/guoq_nam_rz/ham7_104.qasm",
+      "sha256": "cf15178bd14462ca992012b3665b299f6c28ef31502b6e1801ccbec705f5710f",
+      "n_qubits": 16,
+      "total": 472,
+      "cx": 149,
+      "suite": "S248",
+      "family_group": "reversible_hamming"
+    },
+    {
+      "name": "9symml_195",
+      "path": "benchmarks/guoq_nam_rz/9symml_195.qasm",
+      "sha256": "082f3fa5c73d9964d41a6e16ab40e957fc24b2e11d2d478759ae1986b99a1df0",
+      "n_qubits": 16,
+      "total": 52809,
+      "cx": 15232,
+      "suite": "S248",
+      "family_group": "reversible_symmetry"
+    },
+    {
+      "name": "sym10_262",
+      "path": "benchmarks/guoq_nam_rz/sym10_262.qasm",
+      "sha256": "36f9581e05221115f9c217ba9e9d19f6b80c108d21d8e68191395915a83eb80f",
+      "n_qubits": 16,
+      "total": 97107,
+      "cx": 28084,
+      "suite": "S248",
+      "family_group": "reversible_symmetry"
+    },
+    {
+      "name": "sym6_145",
+      "path": "benchmarks/guoq_nam_rz/sym6_145.qasm",
+      "sha256": "5d764f33d171e91384ee60d78cdc19a2113bd15e93cc75d2f859ee45a2e680ba",
+      "n_qubits": 16,
+      "total": 5832,
+      "cx": 1701,
+      "suite": "S248",
+      "family_group": "reversible_symmetry"
+    },
+    {
+      "name": "sym6_316",
+      "path": "benchmarks/guoq_nam_rz/sym6_316.qasm",
+      "sha256": "aeaa70656ea060d9d4e96243e41464596e28c2aa9e0ae23b80cfb54879a67e07",
+      "n_qubits": 16,
+      "total": 422,
+      "cx": 123,
+      "suite": "S248",
+      "family_group": "reversible_symmetry"
+    },
+    {
+      "name": "sym9_146",
+      "path": "benchmarks/guoq_nam_rz/sym9_146.qasm",
+      "sha256": "694c99ff88d7eb6e5e26a0355e14f4fa40871aaf1271bbaa819948eb2407b985",
+      "n_qubits": 16,
+      "total": 488,
+      "cx": 148,
+      "suite": "S248",
+      "family_group": "reversible_symmetry"
+    },
+    {
+      "name": "sym9_148",
+      "path": "benchmarks/guoq_nam_rz/sym9_148.qasm",
+      "sha256": "f423ec528a1de4c0497327ad162730ad6982f07512ad6d159ccbf200df9e233c",
+      "n_qubits": 16,
+      "total": 32256,
+      "cx": 9408,
+      "suite": "S248",
+      "family_group": "reversible_symmetry"
+    },
+    {
+      "name": "urf1_149",
+      "path": "benchmarks/guoq_nam_rz/urf1_149.qasm",
+      "sha256": "8cfd192d8470dc530fe198ba614ed048cb1ff9dea78ffd7e806517627f878e3d",
+      "n_qubits": 16,
+      "total": 277296,
+      "cx": 80878,
+      "suite": "S248",
+      "family_group": "reversible_urf"
+    },
+    {
+      "name": "urf1_278",
+      "path": "benchmarks/guoq_nam_rz/urf1_278.qasm",
+      "sha256": "612c1feaebf436fe150559af2a11a3caa3c452d2b61c61272fb422514c38417a",
+      "n_qubits": 16,
+      "total": 82494,
+      "cx": 26692,
+      "suite": "S248",
+      "family_group": "reversible_urf"
+    },
+    {
+      "name": "urf2_152",
+      "path": "benchmarks/guoq_nam_rz/urf2_152.qasm",
+      "sha256": "ebab0a29adaa63e4aabd5e517dbac64d206abee8867c92a96481b1519e4b1d41",
+      "n_qubits": 16,
+      "total": 120720,
+      "cx": 35210,
+      "suite": "S248",
+      "family_group": "reversible_urf"
+    },
+    {
+      "name": "urf2_277",
+      "path": "benchmarks/guoq_nam_rz/urf2_277.qasm",
+      "sha256": "62531637a8705c3b3664f2a61b2ede726ee5657d3a32d579e77d082ac23305b1",
+      "n_qubits": 16,
+      "total": 30016,
+      "cx": 10066,
+      "suite": "S248",
+      "family_group": "reversible_urf"
+    },
+    {
+      "name": "urf3_155",
+      "path": "benchmarks/guoq_nam_rz/urf3_155.qasm",
+      "sha256": "4dd14da258c0377377cc7e237e09cd3052dc8c689290c5e6bf9789430ee90ad2",
+      "n_qubits": 16,
+      "total": 635232,
+      "cx": 185276,
+      "suite": "S248",
+      "family_group": "reversible_urf"
+    },
+    {
+      "name": "urf3_279",
+      "path": "benchmarks/guoq_nam_rz/urf3_279.qasm",
+      "sha256": "03abfaa90f90cf4fe0a274769e76b73dc2bb6270437caee33203d6a6777afab8",
+      "n_qubits": 16,
+      "total": 189986,
+      "cx": 60380,
+      "suite": "S248",
+      "family_group": "reversible_urf"
+    },
+    {
+      "name": "urf4_187",
+      "path": "benchmarks/guoq_nam_rz/urf4_187.qasm",
+      "sha256": "f6c06f6aadf52f606f4a2f5de0f0fb43642d3cdda1c69e2e800180a3545f05da",
+      "n_qubits": 16,
+      "total": 768096,
+      "cx": 224028,
+      "suite": "S248",
+      "family_group": "reversible_urf"
+    },
+    {
+      "name": "urf5_158",
+      "path": "benchmarks/guoq_nam_rz/urf5_158.qasm",
+      "sha256": "d144f5466c44390d666158e49fac4ca292abcc7a1a0c9913de9ed30e64ba165a",
+      "n_qubits": 16,
+      "total": 246624,
+      "cx": 71932,
+      "suite": "S248",
+      "family_group": "reversible_urf"
+    },
+    {
+      "name": "urf5_280",
+      "path": "benchmarks/guoq_nam_rz/urf5_280.qasm",
+      "sha256": "46e7e82ee4e08d13afec61613a598f2cd94424d66b1b0cb8cb539e5ff834e983",
+      "n_qubits": 16,
+      "total": 75309,
+      "cx": 23764,
+      "suite": "S248",
+      "family_group": "reversible_urf"
+    },
+    {
+      "name": "urf6_160",
+      "path": "benchmarks/guoq_nam_rz/urf6_160.qasm",
+      "sha256": "e7bc10b0dbd299f04140fdc6cac5fa181fb96426c7a5354ca2e11899b1e7e987",
+      "n_qubits": 16,
+      "total": 257760,
+      "cx": 75180,
+      "suite": "S248",
+      "family_group": "reversible_urf"
+    },
+    {
+      "name": "sqrt8_260",
+      "path": "benchmarks/guoq_nam_rz/sqrt8_260.qasm",
+      "sha256": "6b4734d1ba0aa1f968eedaa7ae6fbea3ba2960eb041f40cf72bff4845f0528da",
+      "n_qubits": 16,
+      "total": 4601,
+      "cx": 1314,
+      "suite": "S248",
+      "family_group": "square_root"
+    },
+    {
+      "name": "square_root_7",
+      "path": "benchmarks/guoq_nam_rz/square_root_7.qasm",
+      "sha256": "3be47a894c09ceff247287afcccf46b39de7830677724e57f5e2013fee425d76",
+      "n_qubits": 16,
+      "total": 13330,
+      "cx": 3089,
+      "suite": "S248",
+      "family_group": "square_root"
+    }
+  ]
+}

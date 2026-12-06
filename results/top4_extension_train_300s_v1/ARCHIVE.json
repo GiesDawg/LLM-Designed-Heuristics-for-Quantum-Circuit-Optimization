@@ -1,0 +1,27 @@
+{
+  "format": "portable_results_v1",
+  "campaign": "top4_extension_train_300s_v1",
+  "privacy": "Machine identities, private environment paths and execution commands removed. Circuit metrics, verdicts, cohorts, configurations and scores retained.",
+  "replay": "Read-only result snapshot, not a resumable execution cache. Historical job IDs are opaque references; identities no longer reproduce their original hashes. Build and run fresh campaigns to reproduce optimization.",
+  "files_sha256": {
+    "comparison.json": "283194ff47fce1de42ebba612524fd209e3d9e8a32e60f0fb8e68650f4dcfa34",
+    "configs/phase3_default_v1.json": "7f6fbc8d275e15295ebd498e3eba5ceda165e4b9b40fe032d1051391dbf89a99",
+    "configs/proposal_317c9cea82bde0237c56d4894400e07c87891198600d8ac42c7e82ef2530d018.json": "a01a8887c645d91a40a233ba0161979ede8f52aa55b2e09e732f8f1d50759f4d",
+    "configs/proposal_47f2863ed99092a69be7f0c88937debc17f757aac779b8ef9e5ef24d4e96e734.json": "d115d68f9bb4116d465a162c33d282d16f49f7cb95e9c29942d0944b220972ab",
+    "configs/proposal_582d015a8d76211efa0df61b3ad43b706bb92cd1a4b531d2eccbd68e23f81acb.json": "43a64a8aa14f38218a3e97946eda9b5490f69f8d8fbd23efad56c7ac738dcbce",
+    "configs/proposal_8fd95b5d6dee2505cc4475f552ef6a7636473b7983f1c3268fc5d2aeb902c0d4.json": "ea5ae065bfd03df48c09d57d827f6052b626601f6e58026620faea7a37d914c6",
+    "configs/proposal_f871afa90bdfc5bcd606980d924c7b923f787faff998a3dc9d6d61df42741b49.json": "49a1254f288e6ce4e219eff45f9af7a12bdbe67743da3e6de82e0fa75924041f",
+    "evaluation/evaluation.json.gz": "5b80e1093668d5f521333c39da6c3b0bf98ff292891d75ca8c132928c94f6670",
+    "evaluation/evaluation_plan.json.gz": "c1f96a5731f24086a4a80e1e049591eb6b8216332ea9401e76fdfb134bb38257",
+    "exports/presentation/all_heuristics_vs_qalm_300s_leaderboard.csv": "19bbedf74e4cc30297dc6fba019d521edde7ec8a1e366d654822afbc58bb0a0f",
+    "exports/presentation/all_heuristics_vs_qalm_300s_leaderboard.json": "9b6853444fbcdf388191e95a6a8a0e533bb3c00c3b77fd37f7461f57aa1eb6ab",
+    "exports/presentation/all_heuristics_vs_qalm_300s_leaderboard.pdf": "012bdc5a2f5979f60c186b866517cd14bdd9b09e2b1233aac66bbf5b43a0795b",
+    "exports/presentation/all_heuristics_vs_qalm_300s_leaderboard.png": "71a29b1bc5e5881425b43f4589edfb958424f4b86971fea848a4e9832fb3ea66",
+    "exports/presentation/all_heuristics_vs_qalm_300s_leaderboard.svg": "5b3798d257ba4159c6539f45b395f83a32c9edab4beca497fc16a69de4cd0442",
+    "extension_plan.json": "795eb8b7068a54215246510509851cfb8e8c6a1ea1122f86702d700e291c84ab",
+    "manifest.json": "5edf5c2315144e64026fa874c0ebdaaca7fa3b22db9d036ef242fde062a82244",
+    "REPORT.md": "b80d61850ff9f2ffc9d9b22158e5e3d90a0ac96eac5c3aa1a88e07ef52c7cdd6",
+    "selection.json": "c11347af21da21b73001fa0b6c9d5ecc99d5b6bf1b75a40ef148ad8fe8b0932c",
+    "source_manifest.json": "6ed34f2805ceb723234412c59731c0efdb4ca56887b44050ada298ba4b309ae3"
+  }
+}

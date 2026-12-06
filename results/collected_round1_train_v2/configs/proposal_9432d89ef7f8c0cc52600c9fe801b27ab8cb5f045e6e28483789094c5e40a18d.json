@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "policy_id": "proposal_9432d89ef7f8c0cc52600c9fe801b27ab8cb5f045e6e28483789094c5e40a18d",
+  "split_id": "phase4_train_v1",
+  "max_qubits": 20,
+  "budget_s": 60,
+  "seeds": [
+    0,
+    1
+  ],
+  "params": {
+    "greedy_k": 1,
+    "n_pool": 1,
+    "n_branch": 3,
+    "repeat_tol": 1.5,
+    "exp_increase": 0,
+    "strictly_reducing": 0,
+    "local_only": 0,
+    "two_way": 1,
+    "fixed_k": 2,
+    "enqueue": 0,
+    "cost_mode": 0
+  },
+  "optimizer": "vns",
+  "optimizer_params": {
+    "min_depth": 1,
+    "max_depth": 5,
+    "depth_step": 2,
+    "trials_per_neighborhood": 2,
+    "global_neighborhood": 1
+  },
+  "policy": {
+    "kind": "default",
+    "stall_s": 2.0,
+    "stop_after_stall_s": 0.0,
+    "max_k": 8,
+    "max_pool": 5,
+    "max_branch": 5,
+    "exploit_every": 1,
+    "restart_on_empty": 0,
+    "gate_weight": 1.0,
+    "cx_weight": 0.0,
+    "depth_weight": 0.0,
+    "age_weight": 0.0,
+    "gain_weight": 0.0,
+    "random_weight": 0.0,
+    "reducing_weight": 1.0,
+    "neutral_weight": 1.0,
+    "growing_weight": 1.0,
+    "cx_site_weight": 1.0,
+    "growth": 0.05
+  },
+  "resources": {
+    "workers": 4,
+    "optimizer_threads": 1,
+    "memory_limit_gib": 8,
+    "watchdog_allowance_s": 60,
+    "verification_timeout_s": 120
+  }
+}

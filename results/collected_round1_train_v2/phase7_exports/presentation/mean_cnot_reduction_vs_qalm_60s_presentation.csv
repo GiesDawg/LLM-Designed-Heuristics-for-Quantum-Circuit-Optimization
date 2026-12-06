@@ -1,0 +1,16 @@
+Rank,Heuristic,Optimizer,Mean Reduction vs QALM %
+1,Sol_annealing_cool_local_basins,annealing,2.058096157628278
+2,Opus_annealing_fixedk_lowtemp,annealing,1.6631102839890248
+3,Neon_annealing_multiscale_hop,annealing,1.2972630976868138
+4,Neon_qalm_static_twoway,qalm,0.9343956207373203
+5,Neon_bandit_ducb_adaptive,bandit,0.6635989262830155
+6,Opus_bandit_local_global_depth,bandit,-0.3967978173449816
+7,Opus_qalm_stall_reducing,qalm,-0.3976428919552915
+8,Sol_mcts_delayed_widening,mcts,-0.8310992612761349
+9,Sol_bandit_selective_global,bandit,-0.9151918687213408
+10,Opus_mcts_fixedk_restart_enqueue,mcts,-1.0382233567968329
+11,Neon_vns_hybrid_escape,vns,-1.4068545758086566
+12,Sol_vns_short_global_sweep,vns,-1.5128012258482755
+13,Neon_qalm_stall_guided,qalm,-1.635848455561957
+14,Sol_qalm_narrow_static,qalm,-1.835097261130198
+15,Opus_vns_global_fallback,vns,-2.0861993305495554

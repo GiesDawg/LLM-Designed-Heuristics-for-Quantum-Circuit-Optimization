@@ -1,0 +1,1971 @@
+{
+  "schema_version": 2,
+  "contract_version": "phase5_proposal_contract_v4",
+  "batch_schema_version": 2,
+  "batch_id": "collected_round1",
+  "batch_canonical_sha256": "2e351d4ac648de047526e2f66a5bbb0403dc0d05760fc940a6d1d074d2f46f7a",
+  "contract_sources_sha256": {
+    "schemas/heuristic_batch_v2.schema.json": "f3ddbbc647b8f6a360d9060e7a2d7d501c4b6af24ac98ce312420110314f54ff",
+    "configs/heuristics/qalm_default_v1.json": "489c41bcb0b5c91478931a268daac5ae5aa0996e0634764540c2ffc63fd4c65f",
+    "scripts/validate_proposal_batch.py": "148b10886341ca7d507ed130b6375b5bf3d5964ab87814633583f6bec6e2028a",
+    "scripts/run_heuristic.py": "381d3fd7cc66d5b602a19a63e37909f0381405085635d464ff5cfbe0032c519c",
+    "scripts/qalm_policy.py": "2c4e7828a25527a95475ce356de737c7d28300bf2a7787fc7491464c9d252e99",
+    "scripts/optimizer_config.py": "39c028fda510b990c5557481ba84a5b2272bb2a89b092e03fd391844dfc8972d"
+  },
+  "execution_plan_frozen": false,
+  "baseline_heuristic_sha256": "b82852dd8d18a319891e86e7fa2391477e5b79b4518ab9efc57f4e895a712bf6",
+  "summary": {
+    "submitted": 15,
+    "accepted": 15,
+    "rejected": 0,
+    "distinct_heuristics": 15,
+    "equivalent_submissions": 0,
+    "distinct_candidates": 15
+  },
+  "submissions": [
+    {
+      "index": 0,
+      "submission": {
+        "proposal_id": "Neon_qalm_static_twoway",
+        "rationale": "Conservative static QALM baseline variant that isolates checked two-way rotation-merging ROQC during exploration exploitation while keeping the immutable default search policy and queue schedule unchanged. This tests whether stronger rotation merging uncovers additional cancellations across rotation-heavy subcircuits without altering exploration dynamics.",
+        "expected_effects": {
+          "total_gates": "Expected to improve on circuits with interleaved single-qubit rotations and entanglers where two-way merging collapses gates missed by one-way ROQC; neutral or slightly worse on rotation-sparse circuits if extra ROQC latency reduces completed rounds.",
+          "cx_gates": "Uncertain; removing intervening rotations can indirectly expose CX cancellations, though internal selection remains total-gate driven and does not target CX directly.",
+          "depth": "Uncertain; eliminating merged rotations may shorten critical paths, but gate-count reductions do not guarantee lower logical depth."
+        },
+        "risks": "Two-way ROQC adds per-call runtime overhead inside the fixed 60-second clock, which can reduce the number of exploration rounds and hurt performance on large or rotation-sparse circuits where two-way merging rarely triggers.",
+        "params": {
+          "two_way": 1
+        },
+        "optimizer": "qalm",
+        "optimizer_params": {
+          "kind": "default"
+        }
+      },
+      "status": "accepted",
+      "reasons": [],
+      "heuristic_sha256": "317c9cea82bde0237c56d4894400e07c87891198600d8ac42c7e82ef2530d018"
+    },
+    {
+      "index": 1,
+      "submission": {
+        "proposal_id": "Neon_qalm_stall_guided",
+        "rationale": "Adaptive QALM stall policy that enters exploration earlier at k=2 with lean initial branching (n_branch=2) and escalates pool, branch count, and k after 3-second stalls. Combines biased rewrite sampling favoring reducing and neutral rules plus CX sites (while retaining nonzero growing-rule weight for local-minimum escape), intermediate state enqueueing, two-way ROQC, and a lightweight gain-and-age-informed gate queue without depth-computation overhead.",
+        "expected_effects": {
+          "total_gates": "Expected to improve by accelerating early rounds, prioritizing promising rewrite classes and queued states, and widening or deepening search only after progress stalls.",
+          "cx_gates": "May improve slightly because higher CX-site sampling weight focuses exploration near entangling structures where multi-gate cancellations often originate, though output acceptance remains strictly total-gate based.",
+          "depth": "Uncertain; depth is intentionally omitted from queue priority to avoid per-state depth computation cost, so logical depth may decrease or increase as a byproduct of gate rewrites."
+        },
+        "risks": "Weighted sampling and intermediate enqueueing add sampling, duplicate, and queue bookkeeping overhead; tighter repeat_tol (1.2) may reject viable branches on constrained patterns; aggressive stall escalation can shift late-budget time into expensive wider/deeper ROQC rounds.",
+        "params": {
+          "greedy_k": 1,
+          "n_branch": 2,
+          "repeat_tol": 1.2,
+          "enqueue": 1,
+          "two_way": 1
+        },
+        "optimizer": "qalm",
+        "optimizer_params": {
+          "kind": "stall",
+          "stall_s": 3,
+          "max_k": 8,
+          "max_pool": 4,
+          "max_branch": 5,
+          "gain_weight": 0.25,
+          "age_weight": 0.001,
+          "random_weight": 0.05,
+          "reducing_weight": 2.5,
+          "neutral_weight": 1.5,
+          "growing_weight": 0.7,
+          "cx_site_weight": 1.5
+        }
+      },
+      "status": "accepted",
+      "reasons": [],
+      "heuristic_sha256": "7869f9d67921be77604eae20d3271d70343e9caea4e944114ba6f6991e23a13e"
+    },
+    {
+      "index": 2,
+      "submission": {
+        "proposal_id": "Neon_bandit_ducb_adaptive",
+        "rationale": "Discounted UCB bandit configured with fixed_k=4, min_depth=1, max_depth=6, and local_only=0 so it selects online among both local and global arms spanning depths 1, 2, 4, and 6 based on normalized total-gate gain per elapsed second. Uses fast greedy_k=1 entry, smaller n_branch=2 for rapid arm feedback, faster reward discounting (0.85) to track nonstationary search phases, moderate UCB exploration (1.2), intermediate enqueueing, and two-way ROQC.",
+        "expected_effects": {
+          "total_gates": "May improve across heterogeneous circuit families by dynamically reallocating the 60-second budget toward whichever walk depth and locality yields the highest improvement rate on the current circuit.",
+          "cx_gates": "Uncertain; global arms and two-way ROQC can unlock distant CX cancellations, but reward and incumbent selection optimize total gates rather than CX count.",
+          "depth": "Uncertain; global rewrite arms may alter parallelism unpredictably, potentially increasing or decreasing logical depth independently of gate count."
+        },
+        "risks": "Evaluating eight local/global arms consumes part of the 60-second budget on unproductive strategies before UCB concentrates; sparse improvements late in a run can cause discounted estimates to decay toward uniform sampling; intermediate enqueueing increases queue pruning frequency.",
+        "params": {
+          "greedy_k": 1,
+          "n_branch": 2,
+          "fixed_k": 4,
+          "repeat_tol": 1.2,
+          "local_only": 0,
+          "enqueue": 1,
+          "two_way": 1
+        },
+        "optimizer": "bandit",
+        "optimizer_params": {
+          "ucb_exploration": 1.2,
+          "discount": 0.85,
+          "min_depth": 1,
+          "max_depth": 6,
+          "queue_limit": 1500,
+          "queue_keep": 500
+        }
+      },
+      "status": "accepted",
+      "reasons": [],
+      "heuristic_sha256": "582d015a8d76211efa0df61b3ad43b706bb92cd1a4b531d2eccbd68e23f81acb"
+    },
+    {
+      "index": 3,
+      "submission": {
+        "proposal_id": "Neon_vns_hybrid_escape",
+        "rationale": "Queue-free Variable Neighborhood Search that retains full greedy_k=2 preprocessing, then systematically shakes the incumbent from depth 1 up to 8 in unit steps with 6 trials per neighborhood, falling back to global neighborhoods (local_only=0, global_neighborhood=1) when local trials stall, and resetting immediately to depth 1 upon any verified improvement under two-way ROQC.",
+        "expected_effects": {
+          "total_gates": "May improve by eliminating priority-queue overhead and immediately exploiting newly discovered incumbents at small depths while providing structured escalation up to depth 8 for deeper local minima.",
+          "cx_gates": "Uncertain; local-then-global shaking combined with two-way ROQC may expose structural CX reductions, though incumbent resets are governed purely by total-gate cost.",
+          "depth": "Uncertain; concentrating shakes around the incumbent can either compact or serialize gate layers depending on which rewrites reduce total gates."
+        },
+        "risks": "Without a candidate queue, VNS cannot maintain multiple parallel trajectories and may spend substantial time on unsuccessful deep-neighborhood trials (depths 5 through 8) when a circuit requires multi-basin chaining rather than single-incumbent shakes.",
+        "params": {
+          "repeat_tol": 1.2,
+          "local_only": 0,
+          "two_way": 1
+        },
+        "optimizer": "vns",
+        "optimizer_params": {
+          "min_depth": 1,
+          "max_depth": 8,
+          "depth_step": 1,
+          "trials_per_neighborhood": 6,
+          "global_neighborhood": 1
+        }
+      },
+      "status": "accepted",
+      "reasons": [],
+      "heuristic_sha256": "cb811f1047fd70ffcd80550a73d05b036989fe857483d9c50bc4601e25f68702"
+    },
+    {
+      "index": 4,
+      "submission": {
+        "proposal_id": "Neon_annealing_multiscale_hop",
+        "rationale": "Basin-hopping simulated annealing that pairs cost-scaled initial temperature (temperature_scale=0.025, minimum_temperature=0.5) and smooth geometric cooling (cooling_ratio=0.005) with fixed_k=3 and exp_increase=1 so each proposal uniformly samples rewrite walk length from 1 to 6 across global sites before two-way ROQC. This enables chained non-greedy basin hops to cross structural barriers while retaining the best total-gate circuit independently.",
+        "expected_effects": {
+          "total_gates": "May improve on circuits trapped in deep local minima where escaping requires accepting one or more slightly higher-cost post-ROQC basins before reaching a lower-gate structure; uncertain on circuits where greedy/queue search already finds reductions quickly.",
+          "cx_gates": "Uncertain; global multi-depth basin hops can restructure entangling subcircuits, but Metropolis acceptance and best-circuit tracking use total-gate cost (cost_mode=0).",
+          "depth": "Uncertain; accepting temporary cost increases and global rewrites does not constrain logical depth and may either compress or elongate critical paths."
+        },
+        "risks": "Spending part of the 60-second budget exploring higher-cost basins can yield fewer total-gate improvements if temperature_scale is too warm for a given circuit or if cooling finishes too early to escape late plateaus; global walks may also have lower local cancellation density.",
+        "params": {
+          "fixed_k": 3,
+          "repeat_tol": 1.2,
+          "exp_increase": 1,
+          "local_only": 0,
+          "two_way": 1
+        },
+        "optimizer": "annealing",
+        "optimizer_params": {
+          "initial_temperature": 0,
+          "temperature_scale": 0.025,
+          "minimum_temperature": 0.5,
+          "cooling_ratio": 0.005,
+          "proposal_depth": 3,
+          "max_depth": 6
+        }
+      },
+      "status": "accepted",
+      "reasons": [],
+      "heuristic_sha256": "47f2863ed99092a69be7f0c88937debc17f757aac779b8ef9e5ef24d4e96e734"
+    },
+    {
+      "index": 5,
+      "submission": {
+        "proposal_id": "Sol_qalm_narrow_static",
+        "rationale": "Conservative static proposal: change only n_branch from three to two while retaining immutable default-policy decisions. Hypothesis: smaller expansion batches allow more completed rounds within 60 seconds, improving mean paired total-gate gain when the third branch contributes less than the opportunities displaced by its runtime.",
+        "expected_effects": {
+          "total_gates": "May decrease relative to default QALM if additional completed rounds compensate for reduced branching breadth.",
+          "cx_gates": "Uncertain; total-gate acceptance can favor improvements that leave CX unchanged or increase it.",
+          "depth": "Uncertain; narrower branching does not directly favor lower logical depth."
+        },
+        "risks": "Removing one branch can miss useful rewrite paths. More completed rounds do not guarantee more useful ROQC results or better committed checkpoints.",
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 2,
+          "repeat_tol": 1.5,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 0,
+          "fixed_k": 0,
+          "enqueue": 0,
+          "cost_mode": 0
+        },
+        "optimizer": "qalm",
+        "optimizer_params": {
+          "kind": "default"
+        }
+      },
+      "status": "accepted",
+      "reasons": [],
+      "heuristic_sha256": "bf78b771676913db91e94a50dfded35c34cc7916d0bc7be88368f3b35c419f1d"
+    },
+    {
+      "index": 6,
+      "submission": {
+        "proposal_id": "Sol_bandit_selective_global",
+        "rationale": "Test whether discounted improvement-per-second rewards can concentrate work on productive depth/locality arms. Use fixed k=3 with an explicit depth cap of five and allow global arms. A lower UCB coefficient and slower discount favor accumulated evidence; two branches and repeat_tol=1 limit expansion work. Bound the queue at 512 states and retain 192 after pruning.",
+        "expected_effects": {
+          "total_gates": "May decrease if adaptive allocation identifies productive arms early enough to recover its initial exploration cost.",
+          "cx_gates": "Global arms may expose CX cancellations, but total-gate rewards provide no separate CX preference.",
+          "depth": "May decrease when global rewrites simplify serial structure; otherwise unchanged or higher depth remains possible."
+        },
+        "risks": "Early noisy rewards may overconcentrate search. Trying global arms and maintaining reward statistics consume time, reduced attempt ceilings may abandon difficult steps, and queue pruning can discard useful stepping stones.",
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 2,
+          "repeat_tol": 1,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 0,
+          "two_way": 0,
+          "fixed_k": 3,
+          "enqueue": 0,
+          "cost_mode": 0
+        },
+        "optimizer": "bandit",
+        "optimizer_params": {
+          "ucb_exploration": 0.75,
+          "discount": 0.97,
+          "min_depth": 1,
+          "max_depth": 5,
+          "queue_limit": 512,
+          "queue_keep": 192
+        }
+      },
+      "status": "accepted",
+      "reasons": [],
+      "heuristic_sha256": "3c5c172648f54938568c71fde2e7ee36c02920782750dc48f88bf7a73a3690c5"
+    },
+    {
+      "index": 7,
+      "submission": {
+        "proposal_id": "Sol_mcts_delayed_widening",
+        "rationale": "Test whether repeated evaluation of a compact tree yields better total-gate checkpoints than QALM branching. Use restrained progressive widening, a 768-node limit and 64 simulations between fixed-k restarts. Start at k=3 and enable horizon growth up to six at restarts. Enqueue raw walk states so queued alternatives can supply restart roots; retain local walks to constrain sampling work.",
+        "expected_effects": {
+          "total_gates": "May decrease if tree reuse identifies useful rewrite sequences and queued restart roots prevent repeated exploration of poor basins.",
+          "cx_gates": "Uncertain; backed-up total-gate improvement does not distinguish CX from single-qubit reductions.",
+          "depth": "Uncertain; deeper rewrite horizons can change logical depth in either direction."
+        },
+        "risks": "Tree bookkeeping and transposition handling may outweigh reuse within 60 seconds. Slow widening can miss useful actions, the node cap can prevent further expansion, and 64-simulation restarts may delay horizon growth. Enqueueing adds duplicate and pruning overhead.",
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 1,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 0,
+          "fixed_k": 3,
+          "enqueue": 1,
+          "cost_mode": 0
+        },
+        "optimizer": "mcts",
+        "optimizer_params": {
+          "uct_exploration": 1.1,
+          "widening_exponent": 0.4,
+          "widening_coefficient": 0.75,
+          "tree_limit": 768,
+          "restart_interval": 64,
+          "max_depth": 6,
+          "queue_limit": 384,
+          "queue_keep": 128
+        }
+      },
+      "status": "accepted",
+      "reasons": [],
+      "heuristic_sha256": "d0b5108433e725656a3a069a1e8dbff253d4f95c08822ee7a0edc060a9bd0d54"
+    },
+    {
+      "index": 8,
+      "submission": {
+        "proposal_id": "Sol_vns_short_global_sweep",
+        "rationale": "Test whether reducing greedy preprocessing to k=1 leaves enough time for repeated VNS sweeps at rewrite depths one, three and five. Allow global fallback after unsuccessful local trials, use two trials per neighborhood, and enable two-way exploration ROQC. The hypothesis is that systematic neighborhood changes plus rotation merging recover reductions missed by the skipped second greedy pass.",
+        "expected_effects": {
+          "total_gates": "May decrease if neighborhood escapes and two-way rotation merging recover more gates than the omitted greedy pass would remove.",
+          "cx_gates": "Global fallback may find CX cancellations, but improvements could instead consist primarily of single-qubit gates.",
+          "depth": "May decrease when successful shakes remove serial gates; gate-count improvements alone do not establish a depth benefit."
+        },
+        "risks": "Skipping the second greedy pass can weaken the starting incumbent. Two trials may undersample each neighborhood, global sampling may be expensive, and two-way ROQC can consume time without providing additional reductions.",
+        "params": {
+          "greedy_k": 1,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 0,
+          "two_way": 1,
+          "fixed_k": 2,
+          "enqueue": 0,
+          "cost_mode": 0
+        },
+        "optimizer": "vns",
+        "optimizer_params": {
+          "min_depth": 1,
+          "max_depth": 5,
+          "depth_step": 2,
+          "trials_per_neighborhood": 2,
+          "global_neighborhood": 1
+        }
+      },
+      "status": "accepted",
+      "reasons": [],
+      "heuristic_sha256": "9432d89ef7f8c0cc52600c9fe801b27ab8cb5f045e6e28483789094c5e40a18d"
+    },
+    {
+      "index": 9,
+      "submission": {
+        "proposal_id": "Sol_annealing_cool_local_basins",
+        "rationale": "Test whether modest uphill basin acceptance improves total-gate output while retaining the global scored best independently. Use fixed-mode search with four-rewrite local proposals and two-way ROQC. Derive initial temperature as max(0.25, 0.008 times the absolute starting best cost), then cool geometrically to 0.005 of that temperature over the remaining shared runtime. Keep the internal objective aligned with total-gate ranking.",
+        "expected_effects": {
+          "total_gates": "May decrease if temporarily accepting slightly worse post-ROQC basins exposes later reductions unavailable from the current best.",
+          "cx_gates": "Uncertain; temperature and acceptance use total-gate cost, so lower-gate checkpoints can retain more CX.",
+          "depth": "Uncertain; accepted basin excursions and later gate reductions have no guaranteed relationship to logical depth."
+        },
+        "risks": "The temperature scale may be too cold to escape or too warm to use the budget efficiently. Four-rewrite local walks can miss distant opportunities, cooling may freeze an unproductive basin, and two-way ROQC overhead may reduce completed proposals. The minimum temperature bounds only initialization, not subsequent cooling.",
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 1,
+          "fixed_k": 3,
+          "enqueue": 0,
+          "cost_mode": 0
+        },
+        "optimizer": "annealing",
+        "optimizer_params": {
+          "initial_temperature": 0,
+          "temperature_scale": 0.008,
+          "minimum_temperature": 0.25,
+          "cooling_ratio": 0.005,
+          "proposal_depth": 4,
+          "max_depth": 4,
+          "proposals_per_pass": 0
+        }
+      },
+      "status": "accepted",
+      "reasons": [],
+      "heuristic_sha256": "8fd95b5d6dee2505cc4475f552ef6a7636473b7983f1c3268fc5d2aeb902c0d4"
+    },
+    {
+      "index": 10,
+      "submission": {
+        "proposal_id": "Opus_mcts_fixedk_restart_enqueue",
+        "rationale": "Run UCT tree search in a single fixed-k pass (k = 3), so it continues to the deadline with periodic restarts. This avoids advancing passes whose automatic simulation budget would be only n_pool * n_branch = 3. Restarts every 64 simulations, instead of the automatic 32, give each tree more evidence before it is discarded. With exp_increase = 1, the rollout horizon grows at restarts from 3 up to an automatic cap of 6. enqueue = 1 admits raw walk states to the queue, so restarts can root at diverse intermediate states rather than only the incumbent. A lower UCT coefficient (1.0) and wider progressive widening (coefficient 1.5) aim to reuse tree statistics on productive rewrite prefixes while still admitting a few more edges per node. A tree limit of 4000 nodes allows larger trees within the 8 GiB limit. Hypothesis: tree reuse with transpositions concentrates rollouts and ROQC below productive rewrite prefixes, giving positive mean paired total-gate gain over the default. Falsified if mean paired total-gate gain is <= 0.",
+        "expected_effects": {
+          "total_gates": "Uncertain. Possible gains where improvements need specific multi-step rewrite prefixes that the tree can revisit. Possible losses if tree and feature bookkeeping cut the number of ROQC-evaluated rollouts.",
+          "cx_gates": "Uncertain. Total-gate acceptance can move CX either way.",
+          "depth": "Uncertain. Depth is not optimized."
+        },
+        "risks": "Node, edge and transposition bookkeeping, plus enqueue duplicate checks, add overhead that may lower useful rollouts on large circuits. Normalized improvement rewards may be small next to the UCT bonus, making selection close to uniform over admitted edges. Restarting every 64 simulations still discards tree evidence, and roots taken from raw queued states may start in worse regions than the incumbent. Larger trees on circuits with thousands of gates raise memory use.",
+        "params": {
+          "fixed_k": 3,
+          "enqueue": 1,
+          "exp_increase": 1
+        },
+        "optimizer": "mcts",
+        "optimizer_params": {
+          "uct_exploration": 1,
+          "widening_coefficient": 1.5,
+          "tree_limit": 4000,
+          "restart_interval": 64
+        }
+      },
+      "status": "accepted",
+      "reasons": [],
+      "heuristic_sha256": "b4f4cf6d8e4c501d03c37ffe41cb82c570ffbd0d987ee48ff170ccbb18f2a204"
+    },
+    {
+      "index": 11,
+      "submission": {
+        "proposal_id": "Opus_qalm_stall_reducing",
+        "rationale": "Start with the default cheap breadth (pool 1, branches 3, k 3) and spend extra breadth or depth only when progress stops. The stall policy escalates pool, then branches, then k after 3 seconds without a committed improvement or escalation, capped at pool 5, branches 5 and k 6. The k cap of 6 stops very long walks late in the budget from eating the remaining rounds. Rewrite sampling gives gate-reducing rules twice the relative weight of neutral and growing rules, which stay available for escaping local minima. The queue score keeps the inherited gates-only weighting. Hypothesis: adaptive escalation plus reducing-biased sampling gives positive mean paired total-gate gain, mainly on larger circuits where default-breadth search stalls well before 60 seconds. Falsified if mean paired total-gate gain is <= 0, or if gains appear only on small circuits that both methods finish improving early.",
+        "expected_effects": {
+          "total_gates": "Positive expected direction on circuits that stall early under default breadth. Near neutral on circuits that keep improving, because escalation only triggers after stalls. Reducing-biased sampling may speed early gains but could make escapes rarer.",
+          "cx_gates": "Uncertain, either direction. Acceptance uses total gates only, so wider late search may find CX cancellations or may accept rewrites that trade single-qubit gates for CX.",
+          "depth": "Uncertain. No depth term is used in queue priority or acceptance."
+        },
+        "risks": "Fully escalated rounds (pool 5 x branches 5 at k up to 6) cost more than an order of magnitude more than default rounds, so late escalation can leave few completed rounds or ROQC calls before the deadline. Stall checks happen at round boundaries, so escalation timing is approximate and can lag on slow rounds. The reducing bias changes rewrite draw order and may lower the rate of growing moves needed to leave local minima.",
+        "params": {},
+        "optimizer": "qalm",
+        "optimizer_params": {
+          "kind": "stall",
+          "stall_s": 3,
+          "max_k": 6,
+          "reducing_weight": 2
+        }
+      },
+      "status": "accepted",
+      "reasons": [],
+      "heuristic_sha256": "e5b73da092a149dbc251a320023918e695904f86b393f9784d2bc6db5f138750"
+    },
+    {
+      "index": 12,
+      "submission": {
+        "proposal_id": "Opus_bandit_local_global_depth",
+        "rationale": "Let discounted UCB split time among local and global rewrite arms, instead of committing to QALM's local walks at the current k. Initially the arm depths are 1, 3 and 6 (min_depth 1, clamped k/2 = 1, k = 3, explicit cap 6). Setting local_only = 0 adds global arms, so the bandit can test whether non-local rewrite sequences pay off. A lower exploration coefficient (0.5) and faster discount (0.9) aim to let it follow recently productive arms within a short run. Hypothesis: adaptive arm selection gives positive mean paired total-gate gain, especially where the most useful walk length differs between circuits. Falsified if mean paired total-gate gain is <= 0. If pulls turn out near-uniform across arms, the reward scale is small next to the bonus, and the result tests diversified sampling rather than adaptation.",
+        "expected_effects": {
+          "total_gates": "Uncertain. Possible gains where depth-6 or global arms escape plateaus that short local walks cannot. Possible losses where time goes to unproductive arms.",
+          "cx_gates": "Uncertain. Global and deeper rewrites may reach CX cancellations across distant wires, but acceptance tracks total gates only.",
+          "depth": "Uncertain. Depth is measured but not optimized."
+        },
+        "risks": "Normalized improvement-per-second rewards may be tiny next to the UCB bonus, making selection close to round-robin, so global and depth-6 arms can waste time on circuits where short local walks suffice. A discount of 0.9 forgets quickly and may chase noisy single improvements. The bandit loop and its queue bookkeeping differ from the default QALM loop, so a loss may come from loop overhead rather than arm choice.",
+        "params": {
+          "local_only": 0
+        },
+        "optimizer": "bandit",
+        "optimizer_params": {
+          "ucb_exploration": 0.5,
+          "discount": 0.9,
+          "max_depth": 6
+        }
+      },
+      "status": "accepted",
+      "reasons": [],
+      "heuristic_sha256": "191a133d20f269076a34c973ea54741664a90e3e072b5592b631f60670ab60eb"
+    },
+    {
+      "index": 13,
+      "submission": {
+        "proposal_id": "Opus_vns_global_fallback",
+        "rationale": "Always shake the current incumbent rather than queued states. Shake depth rises 1, 2, ... up to an automatic cap of 6 (2k with exp_increase = 1 and k = 3), with ROQC after each shake and a reset to depth 1 after any improvement. local_only = 0 with the default global_neighborhood = 1 adds a global fallback after the local trials at each depth. Six trials per neighborhood, instead of the automatic n_pool * n_branch = 3, gives each stochastic shake depth more chances before moving deeper. When a full sweep fails, the advancing pass ends and the next pass starts at k + 1 with a larger cap. Hypothesis: incumbent-focused, systematically deepening search turns more of the 60 seconds into committed improvements than queue-based exploration, giving positive mean paired total-gate gain. Falsified if mean paired total-gate gain is <= 0.",
+        "expected_effects": {
+          "total_gates": "Positive expected direction where improvements lie within a few rewrites plus ROQC of the incumbent. May plateau on circuits that need broader diversification, since search always restarts from the incumbent.",
+          "cx_gates": "Uncertain. Indirect only, because total-gate acceptance can keep or trade CX.",
+          "depth": "Uncertain. Depth is not optimized."
+        },
+        "risks": "Concentrating on one incumbent can trap the search in a basin that only queue diversity would escape. Global trials enumerate more sites and may rarely help on large circuits. Six trials per depth slows the move to deep neighborhoods, so on circuits where only deep shakes help, sweeps may lag the default advancing passes.",
+        "params": {
+          "local_only": 0,
+          "exp_increase": 1
+        },
+        "optimizer": "vns",
+        "optimizer_params": {
+          "trials_per_neighborhood": 6
+        }
+      },
+      "status": "accepted",
+      "reasons": [],
+      "heuristic_sha256": "98ec74dad6daac74569af30f15aa4122d31dea50fc8fd56b0ec36b01f7369550"
+    },
+    {
+      "index": 14,
+      "submission": {
+        "proposal_id": "Opus_annealing_fixedk_lowtemp",
+        "rationale": "Basin hopping from the post-greedy circuit in a single fixed-k pass, so geometric cooling spans the whole remaining 60 seconds. This avoids many short advancing passes, since the automatic proposals_per_pass would be only n_pool * n_branch = 3. exp_increase = 1 draws proposal lengths uniformly from 1 to 6 (twice k = 3), mixing short exploitative walks with longer escape walks. The derived initial temperature is max(1, 0.01 * best_cost): about 1 gate for circuits under 100 gates and about 3 for a 300-gate circuit. Early on, a basin a few gates worse is sometimes accepted, and cooling to 1% of the start makes the end nearly greedy. cost_mode stays 0 so the internal and ranking objectives agree, and the scored global best is kept apart from the current basin. Hypothesis: controlled acceptance of slightly worse basins escapes local minima where rewrite walk plus ROQC stalls, giving positive mean paired total-gate gain. Falsified if mean paired total-gate gain is <= 0.",
+        "expected_effects": {
+          "total_gates": "Uncertain, with a plausible positive direction on circuits whose default search plateaus. Could be negative if time spent in worse basins outweighs the escapes.",
+          "cx_gates": "Uncertain. Total-gate acceptance can move CX either way.",
+          "depth": "Uncertain. Depth is not optimized."
+        },
+        "risks": "Accepting worse basins spends budget away from the incumbent. Because temperature scales with circuit size, large circuits accept bigger regressions early. Length-6 proposals may often be rejected or exceed the growth cap, wasting attempts. A single fixed pass never advances k beyond the sampled lengths, so circuits needing longer walks may miss improvements that default advancing passes reach.",
+        "params": {
+          "fixed_k": 3,
+          "exp_increase": 1
+        },
+        "optimizer": "annealing",
+        "optimizer_params": {
+          "temperature_scale": 0.01,
+          "cooling_ratio": 0.01
+        }
+      },
+      "status": "accepted",
+      "reasons": [],
+      "heuristic_sha256": "f871afa90bdfc5bcd606980d924c7b923f787faff998a3dc9d6d61df42741b49"
+    }
+  ],
+  "heuristics": [
+    {
+      "heuristic_sha256": "317c9cea82bde0237c56d4894400e07c87891198600d8ac42c7e82ef2530d018",
+      "heuristic": {
+        "optimizer": "qalm",
+        "optimizer_params": {
+          "kind": "default",
+          "stall_s": 2.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 1.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 1,
+          "fixed_k": 0,
+          "enqueue": 0,
+          "cost_mode": 0
+        }
+      },
+      "matches_baseline": false,
+      "effective_config": {
+        "schema_version": 2,
+        "policy_id": "proposal_317c9cea82bde0237c56d4894400e07c87891198600d8ac42c7e82ef2530d018",
+        "split_id": "phase4_train_v1",
+        "max_qubits": 20,
+        "budget_s": 60,
+        "seeds": [
+          0,
+          1
+        ],
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 1,
+          "fixed_k": 0,
+          "enqueue": 0,
+          "cost_mode": 0
+        },
+        "optimizer": "qalm",
+        "optimizer_params": {},
+        "policy": {
+          "kind": "default",
+          "stall_s": 2.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 1.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "resources": {
+          "workers": 1,
+          "optimizer_threads": 1,
+          "memory_limit_gib": 8,
+          "watchdog_allowance_s": 60,
+          "verification_timeout_s": 120
+        }
+      },
+      "config_sha256": "16dc111271673a9bdc7912bb76b37783f2b50fc5e23427461564f913f1cd809c",
+      "proposal_indices": [
+        0
+      ],
+      "proposal_ids": [
+        "Neon_qalm_static_twoway"
+      ]
+    },
+    {
+      "heuristic_sha256": "7869f9d67921be77604eae20d3271d70343e9caea4e944114ba6f6991e23a13e",
+      "heuristic": {
+        "optimizer": "qalm",
+        "optimizer_params": {
+          "kind": "stall",
+          "stall_s": 3.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 4,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.001,
+          "gain_weight": 0.25,
+          "random_weight": 0.05,
+          "reducing_weight": 2.5,
+          "neutral_weight": 1.5,
+          "growing_weight": 0.7,
+          "cx_site_weight": 1.5,
+          "growth": 0.05
+        },
+        "params": {
+          "greedy_k": 1,
+          "n_pool": 1,
+          "n_branch": 2,
+          "repeat_tol": 1.2,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 1,
+          "fixed_k": 0,
+          "enqueue": 1,
+          "cost_mode": 0
+        }
+      },
+      "matches_baseline": false,
+      "effective_config": {
+        "schema_version": 2,
+        "policy_id": "proposal_7869f9d67921be77604eae20d3271d70343e9caea4e944114ba6f6991e23a13e",
+        "split_id": "phase4_train_v1",
+        "max_qubits": 20,
+        "budget_s": 60,
+        "seeds": [
+          0,
+          1
+        ],
+        "params": {
+          "greedy_k": 1,
+          "n_pool": 1,
+          "n_branch": 2,
+          "repeat_tol": 1.2,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 1,
+          "fixed_k": 0,
+          "enqueue": 1,
+          "cost_mode": 0
+        },
+        "optimizer": "qalm",
+        "optimizer_params": {},
+        "policy": {
+          "kind": "stall",
+          "stall_s": 3.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 4,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.001,
+          "gain_weight": 0.25,
+          "random_weight": 0.05,
+          "reducing_weight": 2.5,
+          "neutral_weight": 1.5,
+          "growing_weight": 0.7,
+          "cx_site_weight": 1.5,
+          "growth": 0.05
+        },
+        "resources": {
+          "workers": 1,
+          "optimizer_threads": 1,
+          "memory_limit_gib": 8,
+          "watchdog_allowance_s": 60,
+          "verification_timeout_s": 120
+        }
+      },
+      "config_sha256": "e32e9ca1a0bc95c5789a62754d835ac2cff0cfa6731fd94088f5c128cfe7d09c",
+      "proposal_indices": [
+        1
+      ],
+      "proposal_ids": [
+        "Neon_qalm_stall_guided"
+      ]
+    },
+    {
+      "heuristic_sha256": "582d015a8d76211efa0df61b3ad43b706bb92cd1a4b531d2eccbd68e23f81acb",
+      "heuristic": {
+        "optimizer": "bandit",
+        "optimizer_params": {
+          "ucb_exploration": 1.2,
+          "discount": 0.85,
+          "min_depth": 1,
+          "max_depth": 6,
+          "queue_limit": 1500,
+          "queue_keep": 500
+        },
+        "params": {
+          "greedy_k": 1,
+          "n_pool": 1,
+          "n_branch": 2,
+          "repeat_tol": 1.2,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 0,
+          "two_way": 1,
+          "fixed_k": 4,
+          "enqueue": 1,
+          "cost_mode": 0
+        }
+      },
+      "matches_baseline": false,
+      "effective_config": {
+        "schema_version": 2,
+        "policy_id": "proposal_582d015a8d76211efa0df61b3ad43b706bb92cd1a4b531d2eccbd68e23f81acb",
+        "split_id": "phase4_train_v1",
+        "max_qubits": 20,
+        "budget_s": 60,
+        "seeds": [
+          0,
+          1
+        ],
+        "params": {
+          "greedy_k": 1,
+          "n_pool": 1,
+          "n_branch": 2,
+          "repeat_tol": 1.2,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 0,
+          "two_way": 1,
+          "fixed_k": 4,
+          "enqueue": 1,
+          "cost_mode": 0
+        },
+        "optimizer": "bandit",
+        "optimizer_params": {
+          "ucb_exploration": 1.2,
+          "discount": 0.85,
+          "min_depth": 1,
+          "max_depth": 6,
+          "queue_limit": 1500,
+          "queue_keep": 500
+        },
+        "policy": {
+          "kind": "default",
+          "stall_s": 2.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 1.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "resources": {
+          "workers": 1,
+          "optimizer_threads": 1,
+          "memory_limit_gib": 8,
+          "watchdog_allowance_s": 60,
+          "verification_timeout_s": 120
+        }
+      },
+      "config_sha256": "1703bae1efec8ee34fef3b5a7b8bc1b7b03bf51662eee94078fb2fd2f2a6f7bb",
+      "proposal_indices": [
+        2
+      ],
+      "proposal_ids": [
+        "Neon_bandit_ducb_adaptive"
+      ]
+    },
+    {
+      "heuristic_sha256": "cb811f1047fd70ffcd80550a73d05b036989fe857483d9c50bc4601e25f68702",
+      "heuristic": {
+        "optimizer": "vns",
+        "optimizer_params": {
+          "min_depth": 1,
+          "max_depth": 8,
+          "depth_step": 1,
+          "trials_per_neighborhood": 6,
+          "global_neighborhood": 1
+        },
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.2,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 0,
+          "two_way": 1,
+          "fixed_k": 0,
+          "enqueue": 0,
+          "cost_mode": 0
+        }
+      },
+      "matches_baseline": false,
+      "effective_config": {
+        "schema_version": 2,
+        "policy_id": "proposal_cb811f1047fd70ffcd80550a73d05b036989fe857483d9c50bc4601e25f68702",
+        "split_id": "phase4_train_v1",
+        "max_qubits": 20,
+        "budget_s": 60,
+        "seeds": [
+          0,
+          1
+        ],
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.2,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 0,
+          "two_way": 1,
+          "fixed_k": 0,
+          "enqueue": 0,
+          "cost_mode": 0
+        },
+        "optimizer": "vns",
+        "optimizer_params": {
+          "min_depth": 1,
+          "max_depth": 8,
+          "depth_step": 1,
+          "trials_per_neighborhood": 6,
+          "global_neighborhood": 1
+        },
+        "policy": {
+          "kind": "default",
+          "stall_s": 2.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 1.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "resources": {
+          "workers": 1,
+          "optimizer_threads": 1,
+          "memory_limit_gib": 8,
+          "watchdog_allowance_s": 60,
+          "verification_timeout_s": 120
+        }
+      },
+      "config_sha256": "3d22c1f9cbb48f14ca401cf66d608a2eb4bb6792f39e734546876717560b5a39",
+      "proposal_indices": [
+        3
+      ],
+      "proposal_ids": [
+        "Neon_vns_hybrid_escape"
+      ]
+    },
+    {
+      "heuristic_sha256": "47f2863ed99092a69be7f0c88937debc17f757aac779b8ef9e5ef24d4e96e734",
+      "heuristic": {
+        "optimizer": "annealing",
+        "optimizer_params": {
+          "initial_temperature": 0.0,
+          "temperature_scale": 0.025,
+          "minimum_temperature": 0.5,
+          "cooling_ratio": 0.005,
+          "proposal_depth": 3,
+          "max_depth": 6,
+          "proposals_per_pass": 0
+        },
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.2,
+          "exp_increase": 1,
+          "strictly_reducing": 0,
+          "local_only": 0,
+          "two_way": 1,
+          "fixed_k": 3,
+          "enqueue": 0,
+          "cost_mode": 0
+        }
+      },
+      "matches_baseline": false,
+      "effective_config": {
+        "schema_version": 2,
+        "policy_id": "proposal_47f2863ed99092a69be7f0c88937debc17f757aac779b8ef9e5ef24d4e96e734",
+        "split_id": "phase4_train_v1",
+        "max_qubits": 20,
+        "budget_s": 60,
+        "seeds": [
+          0,
+          1
+        ],
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.2,
+          "exp_increase": 1,
+          "strictly_reducing": 0,
+          "local_only": 0,
+          "two_way": 1,
+          "fixed_k": 3,
+          "enqueue": 0,
+          "cost_mode": 0
+        },
+        "optimizer": "annealing",
+        "optimizer_params": {
+          "initial_temperature": 0.0,
+          "temperature_scale": 0.025,
+          "minimum_temperature": 0.5,
+          "cooling_ratio": 0.005,
+          "proposal_depth": 3,
+          "max_depth": 6,
+          "proposals_per_pass": 0
+        },
+        "policy": {
+          "kind": "default",
+          "stall_s": 2.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 1.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "resources": {
+          "workers": 1,
+          "optimizer_threads": 1,
+          "memory_limit_gib": 8,
+          "watchdog_allowance_s": 60,
+          "verification_timeout_s": 120
+        }
+      },
+      "config_sha256": "4c9deb1c663e1d84e675cfc243d58243170c79bf4514f7a964b2e7a24d25b329",
+      "proposal_indices": [
+        4
+      ],
+      "proposal_ids": [
+        "Neon_annealing_multiscale_hop"
+      ]
+    },
+    {
+      "heuristic_sha256": "bf78b771676913db91e94a50dfded35c34cc7916d0bc7be88368f3b35c419f1d",
+      "heuristic": {
+        "optimizer": "qalm",
+        "optimizer_params": {
+          "kind": "default",
+          "stall_s": 2.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 1.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 2,
+          "repeat_tol": 1.5,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 0,
+          "fixed_k": 0,
+          "enqueue": 0,
+          "cost_mode": 0
+        }
+      },
+      "matches_baseline": false,
+      "effective_config": {
+        "schema_version": 2,
+        "policy_id": "proposal_bf78b771676913db91e94a50dfded35c34cc7916d0bc7be88368f3b35c419f1d",
+        "split_id": "phase4_train_v1",
+        "max_qubits": 20,
+        "budget_s": 60,
+        "seeds": [
+          0,
+          1
+        ],
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 2,
+          "repeat_tol": 1.5,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 0,
+          "fixed_k": 0,
+          "enqueue": 0,
+          "cost_mode": 0
+        },
+        "optimizer": "qalm",
+        "optimizer_params": {},
+        "policy": {
+          "kind": "default",
+          "stall_s": 2.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 1.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "resources": {
+          "workers": 1,
+          "optimizer_threads": 1,
+          "memory_limit_gib": 8,
+          "watchdog_allowance_s": 60,
+          "verification_timeout_s": 120
+        }
+      },
+      "config_sha256": "22541067544a908330beb0d5f633e7899861e5570927b3575ed5a87467898389",
+      "proposal_indices": [
+        5
+      ],
+      "proposal_ids": [
+        "Sol_qalm_narrow_static"
+      ]
+    },
+    {
+      "heuristic_sha256": "3c5c172648f54938568c71fde2e7ee36c02920782750dc48f88bf7a73a3690c5",
+      "heuristic": {
+        "optimizer": "bandit",
+        "optimizer_params": {
+          "ucb_exploration": 0.75,
+          "discount": 0.97,
+          "min_depth": 1,
+          "max_depth": 5,
+          "queue_limit": 512,
+          "queue_keep": 192
+        },
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 2,
+          "repeat_tol": 1.0,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 0,
+          "two_way": 0,
+          "fixed_k": 3,
+          "enqueue": 0,
+          "cost_mode": 0
+        }
+      },
+      "matches_baseline": false,
+      "effective_config": {
+        "schema_version": 2,
+        "policy_id": "proposal_3c5c172648f54938568c71fde2e7ee36c02920782750dc48f88bf7a73a3690c5",
+        "split_id": "phase4_train_v1",
+        "max_qubits": 20,
+        "budget_s": 60,
+        "seeds": [
+          0,
+          1
+        ],
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 2,
+          "repeat_tol": 1.0,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 0,
+          "two_way": 0,
+          "fixed_k": 3,
+          "enqueue": 0,
+          "cost_mode": 0
+        },
+        "optimizer": "bandit",
+        "optimizer_params": {
+          "ucb_exploration": 0.75,
+          "discount": 0.97,
+          "min_depth": 1,
+          "max_depth": 5,
+          "queue_limit": 512,
+          "queue_keep": 192
+        },
+        "policy": {
+          "kind": "default",
+          "stall_s": 2.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 1.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "resources": {
+          "workers": 1,
+          "optimizer_threads": 1,
+          "memory_limit_gib": 8,
+          "watchdog_allowance_s": 60,
+          "verification_timeout_s": 120
+        }
+      },
+      "config_sha256": "13638134b7f2a8ae5c54a9b2893eae6c8f452f26904bde81aeff225ee0fd6ece",
+      "proposal_indices": [
+        6
+      ],
+      "proposal_ids": [
+        "Sol_bandit_selective_global"
+      ]
+    },
+    {
+      "heuristic_sha256": "d0b5108433e725656a3a069a1e8dbff253d4f95c08822ee7a0edc060a9bd0d54",
+      "heuristic": {
+        "optimizer": "mcts",
+        "optimizer_params": {
+          "uct_exploration": 1.1,
+          "widening_exponent": 0.4,
+          "widening_coefficient": 0.75,
+          "tree_limit": 768,
+          "restart_interval": 64,
+          "max_depth": 6,
+          "queue_limit": 384,
+          "queue_keep": 128
+        },
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 1,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 0,
+          "fixed_k": 3,
+          "enqueue": 1,
+          "cost_mode": 0
+        }
+      },
+      "matches_baseline": false,
+      "effective_config": {
+        "schema_version": 2,
+        "policy_id": "proposal_d0b5108433e725656a3a069a1e8dbff253d4f95c08822ee7a0edc060a9bd0d54",
+        "split_id": "phase4_train_v1",
+        "max_qubits": 20,
+        "budget_s": 60,
+        "seeds": [
+          0,
+          1
+        ],
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 1,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 0,
+          "fixed_k": 3,
+          "enqueue": 1,
+          "cost_mode": 0
+        },
+        "optimizer": "mcts",
+        "optimizer_params": {
+          "uct_exploration": 1.1,
+          "widening_exponent": 0.4,
+          "widening_coefficient": 0.75,
+          "tree_limit": 768,
+          "restart_interval": 64,
+          "max_depth": 6,
+          "queue_limit": 384,
+          "queue_keep": 128
+        },
+        "policy": {
+          "kind": "default",
+          "stall_s": 2.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 1.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "resources": {
+          "workers": 1,
+          "optimizer_threads": 1,
+          "memory_limit_gib": 8,
+          "watchdog_allowance_s": 60,
+          "verification_timeout_s": 120
+        }
+      },
+      "config_sha256": "82719831dc7aee9a54b3a24181523dc7ff63a32572c2e9db8832efdb0e9d7c84",
+      "proposal_indices": [
+        7
+      ],
+      "proposal_ids": [
+        "Sol_mcts_delayed_widening"
+      ]
+    },
+    {
+      "heuristic_sha256": "9432d89ef7f8c0cc52600c9fe801b27ab8cb5f045e6e28483789094c5e40a18d",
+      "heuristic": {
+        "optimizer": "vns",
+        "optimizer_params": {
+          "min_depth": 1,
+          "max_depth": 5,
+          "depth_step": 2,
+          "trials_per_neighborhood": 2,
+          "global_neighborhood": 1
+        },
+        "params": {
+          "greedy_k": 1,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 0,
+          "two_way": 1,
+          "fixed_k": 2,
+          "enqueue": 0,
+          "cost_mode": 0
+        }
+      },
+      "matches_baseline": false,
+      "effective_config": {
+        "schema_version": 2,
+        "policy_id": "proposal_9432d89ef7f8c0cc52600c9fe801b27ab8cb5f045e6e28483789094c5e40a18d",
+        "split_id": "phase4_train_v1",
+        "max_qubits": 20,
+        "budget_s": 60,
+        "seeds": [
+          0,
+          1
+        ],
+        "params": {
+          "greedy_k": 1,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 0,
+          "two_way": 1,
+          "fixed_k": 2,
+          "enqueue": 0,
+          "cost_mode": 0
+        },
+        "optimizer": "vns",
+        "optimizer_params": {
+          "min_depth": 1,
+          "max_depth": 5,
+          "depth_step": 2,
+          "trials_per_neighborhood": 2,
+          "global_neighborhood": 1
+        },
+        "policy": {
+          "kind": "default",
+          "stall_s": 2.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 1.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "resources": {
+          "workers": 1,
+          "optimizer_threads": 1,
+          "memory_limit_gib": 8,
+          "watchdog_allowance_s": 60,
+          "verification_timeout_s": 120
+        }
+      },
+      "config_sha256": "cfaed227a7770344251e40857bd22bba12acc153c7c1c05430f2f30799f8c3ab",
+      "proposal_indices": [
+        8
+      ],
+      "proposal_ids": [
+        "Sol_vns_short_global_sweep"
+      ]
+    },
+    {
+      "heuristic_sha256": "8fd95b5d6dee2505cc4475f552ef6a7636473b7983f1c3268fc5d2aeb902c0d4",
+      "heuristic": {
+        "optimizer": "annealing",
+        "optimizer_params": {
+          "initial_temperature": 0.0,
+          "temperature_scale": 0.008,
+          "minimum_temperature": 0.25,
+          "cooling_ratio": 0.005,
+          "proposal_depth": 4,
+          "max_depth": 4,
+          "proposals_per_pass": 0
+        },
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 1,
+          "fixed_k": 3,
+          "enqueue": 0,
+          "cost_mode": 0
+        }
+      },
+      "matches_baseline": false,
+      "effective_config": {
+        "schema_version": 2,
+        "policy_id": "proposal_8fd95b5d6dee2505cc4475f552ef6a7636473b7983f1c3268fc5d2aeb902c0d4",
+        "split_id": "phase4_train_v1",
+        "max_qubits": 20,
+        "budget_s": 60,
+        "seeds": [
+          0,
+          1
+        ],
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 1,
+          "fixed_k": 3,
+          "enqueue": 0,
+          "cost_mode": 0
+        },
+        "optimizer": "annealing",
+        "optimizer_params": {
+          "initial_temperature": 0.0,
+          "temperature_scale": 0.008,
+          "minimum_temperature": 0.25,
+          "cooling_ratio": 0.005,
+          "proposal_depth": 4,
+          "max_depth": 4,
+          "proposals_per_pass": 0
+        },
+        "policy": {
+          "kind": "default",
+          "stall_s": 2.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 1.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "resources": {
+          "workers": 1,
+          "optimizer_threads": 1,
+          "memory_limit_gib": 8,
+          "watchdog_allowance_s": 60,
+          "verification_timeout_s": 120
+        }
+      },
+      "config_sha256": "38aa7a0760c8fccfa31ae8dcd34cb5d079bf404a63faa1aee36f43649d2f2da6",
+      "proposal_indices": [
+        9
+      ],
+      "proposal_ids": [
+        "Sol_annealing_cool_local_basins"
+      ]
+    },
+    {
+      "heuristic_sha256": "b4f4cf6d8e4c501d03c37ffe41cb82c570ffbd0d987ee48ff170ccbb18f2a204",
+      "heuristic": {
+        "optimizer": "mcts",
+        "optimizer_params": {
+          "uct_exploration": 1.0,
+          "widening_exponent": 0.5,
+          "widening_coefficient": 1.5,
+          "tree_limit": 4000,
+          "restart_interval": 64,
+          "max_depth": 0,
+          "queue_limit": 2000,
+          "queue_keep": 0
+        },
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 1,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 0,
+          "fixed_k": 3,
+          "enqueue": 1,
+          "cost_mode": 0
+        }
+      },
+      "matches_baseline": false,
+      "effective_config": {
+        "schema_version": 2,
+        "policy_id": "proposal_b4f4cf6d8e4c501d03c37ffe41cb82c570ffbd0d987ee48ff170ccbb18f2a204",
+        "split_id": "phase4_train_v1",
+        "max_qubits": 20,
+        "budget_s": 60,
+        "seeds": [
+          0,
+          1
+        ],
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 1,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 0,
+          "fixed_k": 3,
+          "enqueue": 1,
+          "cost_mode": 0
+        },
+        "optimizer": "mcts",
+        "optimizer_params": {
+          "uct_exploration": 1.0,
+          "widening_exponent": 0.5,
+          "widening_coefficient": 1.5,
+          "tree_limit": 4000,
+          "restart_interval": 64,
+          "max_depth": 0,
+          "queue_limit": 2000,
+          "queue_keep": 0
+        },
+        "policy": {
+          "kind": "default",
+          "stall_s": 2.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 1.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "resources": {
+          "workers": 1,
+          "optimizer_threads": 1,
+          "memory_limit_gib": 8,
+          "watchdog_allowance_s": 60,
+          "verification_timeout_s": 120
+        }
+      },
+      "config_sha256": "dceae65d570f3633aa8861080b7e21b4e10c45641411fc47a6c0c62bceda7d3a",
+      "proposal_indices": [
+        10
+      ],
+      "proposal_ids": [
+        "Opus_mcts_fixedk_restart_enqueue"
+      ]
+    },
+    {
+      "heuristic_sha256": "e5b73da092a149dbc251a320023918e695904f86b393f9784d2bc6db5f138750",
+      "heuristic": {
+        "optimizer": "qalm",
+        "optimizer_params": {
+          "kind": "stall",
+          "stall_s": 3.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 6,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 2.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 0,
+          "fixed_k": 0,
+          "enqueue": 0,
+          "cost_mode": 0
+        }
+      },
+      "matches_baseline": false,
+      "effective_config": {
+        "schema_version": 2,
+        "policy_id": "proposal_e5b73da092a149dbc251a320023918e695904f86b393f9784d2bc6db5f138750",
+        "split_id": "phase4_train_v1",
+        "max_qubits": 20,
+        "budget_s": 60,
+        "seeds": [
+          0,
+          1
+        ],
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 0,
+          "fixed_k": 0,
+          "enqueue": 0,
+          "cost_mode": 0
+        },
+        "optimizer": "qalm",
+        "optimizer_params": {},
+        "policy": {
+          "kind": "stall",
+          "stall_s": 3.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 6,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 2.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "resources": {
+          "workers": 1,
+          "optimizer_threads": 1,
+          "memory_limit_gib": 8,
+          "watchdog_allowance_s": 60,
+          "verification_timeout_s": 120
+        }
+      },
+      "config_sha256": "43aa12d5400a45916775defeec33cef5214fb2b7887ae3a64cb62a7ce3c57aca",
+      "proposal_indices": [
+        11
+      ],
+      "proposal_ids": [
+        "Opus_qalm_stall_reducing"
+      ]
+    },
+    {
+      "heuristic_sha256": "191a133d20f269076a34c973ea54741664a90e3e072b5592b631f60670ab60eb",
+      "heuristic": {
+        "optimizer": "bandit",
+        "optimizer_params": {
+          "ucb_exploration": 0.5,
+          "discount": 0.9,
+          "min_depth": 1,
+          "max_depth": 6,
+          "queue_limit": 2000,
+          "queue_keep": 0
+        },
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 0,
+          "two_way": 0,
+          "fixed_k": 0,
+          "enqueue": 0,
+          "cost_mode": 0
+        }
+      },
+      "matches_baseline": false,
+      "effective_config": {
+        "schema_version": 2,
+        "policy_id": "proposal_191a133d20f269076a34c973ea54741664a90e3e072b5592b631f60670ab60eb",
+        "split_id": "phase4_train_v1",
+        "max_qubits": 20,
+        "budget_s": 60,
+        "seeds": [
+          0,
+          1
+        ],
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 0,
+          "strictly_reducing": 0,
+          "local_only": 0,
+          "two_way": 0,
+          "fixed_k": 0,
+          "enqueue": 0,
+          "cost_mode": 0
+        },
+        "optimizer": "bandit",
+        "optimizer_params": {
+          "ucb_exploration": 0.5,
+          "discount": 0.9,
+          "min_depth": 1,
+          "max_depth": 6,
+          "queue_limit": 2000,
+          "queue_keep": 0
+        },
+        "policy": {
+          "kind": "default",
+          "stall_s": 2.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 1.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "resources": {
+          "workers": 1,
+          "optimizer_threads": 1,
+          "memory_limit_gib": 8,
+          "watchdog_allowance_s": 60,
+          "verification_timeout_s": 120
+        }
+      },
+      "config_sha256": "aa5ff61b0e9fa09a310a76a79a51f6ed6ef58551ceccd69afd1de7c6e9978b7e",
+      "proposal_indices": [
+        12
+      ],
+      "proposal_ids": [
+        "Opus_bandit_local_global_depth"
+      ]
+    },
+    {
+      "heuristic_sha256": "98ec74dad6daac74569af30f15aa4122d31dea50fc8fd56b0ec36b01f7369550",
+      "heuristic": {
+        "optimizer": "vns",
+        "optimizer_params": {
+          "min_depth": 1,
+          "max_depth": 0,
+          "depth_step": 1,
+          "trials_per_neighborhood": 6,
+          "global_neighborhood": 1
+        },
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 1,
+          "strictly_reducing": 0,
+          "local_only": 0,
+          "two_way": 0,
+          "fixed_k": 0,
+          "enqueue": 0,
+          "cost_mode": 0
+        }
+      },
+      "matches_baseline": false,
+      "effective_config": {
+        "schema_version": 2,
+        "policy_id": "proposal_98ec74dad6daac74569af30f15aa4122d31dea50fc8fd56b0ec36b01f7369550",
+        "split_id": "phase4_train_v1",
+        "max_qubits": 20,
+        "budget_s": 60,
+        "seeds": [
+          0,
+          1
+        ],
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 1,
+          "strictly_reducing": 0,
+          "local_only": 0,
+          "two_way": 0,
+          "fixed_k": 0,
+          "enqueue": 0,
+          "cost_mode": 0
+        },
+        "optimizer": "vns",
+        "optimizer_params": {
+          "min_depth": 1,
+          "max_depth": 0,
+          "depth_step": 1,
+          "trials_per_neighborhood": 6,
+          "global_neighborhood": 1
+        },
+        "policy": {
+          "kind": "default",
+          "stall_s": 2.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 1.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "resources": {
+          "workers": 1,
+          "optimizer_threads": 1,
+          "memory_limit_gib": 8,
+          "watchdog_allowance_s": 60,
+          "verification_timeout_s": 120
+        }
+      },
+      "config_sha256": "afae94837364144325eee3e66c8da2c0c21ecc2a2f0c38ef7d7c0fa60b9ddfda",
+      "proposal_indices": [
+        13
+      ],
+      "proposal_ids": [
+        "Opus_vns_global_fallback"
+      ]
+    },
+    {
+      "heuristic_sha256": "f871afa90bdfc5bcd606980d924c7b923f787faff998a3dc9d6d61df42741b49",
+      "heuristic": {
+        "optimizer": "annealing",
+        "optimizer_params": {
+          "initial_temperature": 0.0,
+          "temperature_scale": 0.01,
+          "minimum_temperature": 1.0,
+          "cooling_ratio": 0.01,
+          "proposal_depth": 0,
+          "max_depth": 0,
+          "proposals_per_pass": 0
+        },
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 1,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 0,
+          "fixed_k": 3,
+          "enqueue": 0,
+          "cost_mode": 0
+        }
+      },
+      "matches_baseline": false,
+      "effective_config": {
+        "schema_version": 2,
+        "policy_id": "proposal_f871afa90bdfc5bcd606980d924c7b923f787faff998a3dc9d6d61df42741b49",
+        "split_id": "phase4_train_v1",
+        "max_qubits": 20,
+        "budget_s": 60,
+        "seeds": [
+          0,
+          1
+        ],
+        "params": {
+          "greedy_k": 2,
+          "n_pool": 1,
+          "n_branch": 3,
+          "repeat_tol": 1.5,
+          "exp_increase": 1,
+          "strictly_reducing": 0,
+          "local_only": 1,
+          "two_way": 0,
+          "fixed_k": 3,
+          "enqueue": 0,
+          "cost_mode": 0
+        },
+        "optimizer": "annealing",
+        "optimizer_params": {
+          "initial_temperature": 0.0,
+          "temperature_scale": 0.01,
+          "minimum_temperature": 1.0,
+          "cooling_ratio": 0.01,
+          "proposal_depth": 0,
+          "max_depth": 0,
+          "proposals_per_pass": 0
+        },
+        "policy": {
+          "kind": "default",
+          "stall_s": 2.0,
+          "stop_after_stall_s": 0.0,
+          "max_k": 8,
+          "max_pool": 5,
+          "max_branch": 5,
+          "exploit_every": 1,
+          "restart_on_empty": 0,
+          "gate_weight": 1.0,
+          "cx_weight": 0.0,
+          "depth_weight": 0.0,
+          "age_weight": 0.0,
+          "gain_weight": 0.0,
+          "random_weight": 0.0,
+          "reducing_weight": 1.0,
+          "neutral_weight": 1.0,
+          "growing_weight": 1.0,
+          "cx_site_weight": 1.0,
+          "growth": 0.05
+        },
+        "resources": {
+          "workers": 1,
+          "optimizer_threads": 1,
+          "memory_limit_gib": 8,
+          "watchdog_allowance_s": 60,
+          "verification_timeout_s": 120
+        }
+      },
+      "config_sha256": "d30cd7d589b46d91d8a49ad744cfff6e40cd9ab567c344551c4592a0b7a333d1",
+      "proposal_indices": [
+        14
+      ],
+      "proposal_ids": [
+        "Opus_annealing_fixedk_lowtemp"
+      ]
+    }
+  ],
+  "batch_file_sha256": "0dba011f2c6afbf28555a1a8aa54f10c87ad3ed72e2f509dffa290cf52637563"
+}

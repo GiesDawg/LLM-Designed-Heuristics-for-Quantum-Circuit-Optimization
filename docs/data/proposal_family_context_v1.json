@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "scope": "All 26 family labels; actual training input examples and illustrative examples for other families. No held-out input identities or optimization outcomes.",
+  "source_sha256": {
+    "benchmarks/family_groups_v1.json": "ea31dc00dbf09ffac8eafb6447be466d577fd109f27236023ab600fe464cef26",
+    "benchmarks/inventory_v1.json": "3f822325cdd895e5cfb2b4d4accee03e83d24b898b2abec2eb9aa1a3257ca5fa",
+    "benchmarks/manifests/phase4_screen_v1.json": "3aa8dc4a8196251de74c71ad24c5ff21138b09c6393e04deb829bc6890a35cec"
+  },
+  "families": [
+    {
+      "family_group": "adders",
+      "description": "Reversible binary addition with carry propagation or carry lookahead; repeated controlled arithmetic patterns.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "A two-bit ripple-carry adder mapping (a,b,0) to (a,a+b,carry)."
+      }
+    },
+    {
+      "family_group": "amplitude_estimation",
+      "description": "Coherent amplitude-estimation circuits alternate state preparation and controlled amplification; measurements are excluded.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "two-iteration amplitude-estimation unitary for a one-qubit prepared amplitude."
+      }
+    },
+    {
+      "family_group": "finite_field_multiplier",
+      "description": "Reversible multiplication over a binary finite field, decomposed into repeated controlled XOR/Toffoli patterns.",
+      "example": {
+        "kind": "training_input",
+        "name": "gf2^4_mult",
+        "sha256": "aac240d9414afc35eb927d0e2154f7558f8c184d46d7777a4606e468421ede53",
+        "n_qubits": 12,
+        "total": 225,
+        "cx": 99,
+        "depth": 112
+      }
+    },
+    {
+      "family_group": "fourier_transform",
+      "description": "Quantum Fourier transforms combine basis changes and controlled phases across wires.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "three-qubit QFT with Hadamards and controlled phase rotations, decomposed into CX/RZ."
+      }
+    },
+    {
+      "family_group": "ground_state_estimation",
+      "description": "Ground-state-oriented estimation/preparation circuits combine state preparation and coherent evolution; individual upstream methods vary.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "unitary that prepares a trial state and applies controlled two-spin evolution."
+      }
+    },
+    {
+      "family_group": "grover_search",
+      "description": "Search/amplitude-amplification circuits alternate an oracle with diffusion reflections.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "two-qubit Grover iteration marking the bit string 11."
+      }
+    },
+    {
+      "family_group": "hidden_linear_function",
+      "description": "Hidden-linear-function problem circuits encode linear or quadratic Boolean structure in entangling/phase layers.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "small graph-phase circuit followed by a Hadamard layer; no measurement included."
+      }
+    },
+    {
+      "family_group": "hidden_weighted_bit",
+      "description": "Legacy hidden-weighted-bit Boolean-function circuits, reversibly embedded and decomposed into elementary gates.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "four-input hidden-weighted-bit function, where input Hamming weight selects an output bit, with a reversible output wire."
+      }
+    },
+    {
+      "family_group": "integer_multiplier",
+      "description": "Reversible binary integer multiplication uses partial products and carry arithmetic.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "two-bit multiplier retaining its input registers and writing a four-bit product."
+      }
+    },
+    {
+      "family_group": "modular_arithmetic",
+      "description": "Modular reduction/multiplication and related reversible modular-function networks; regular arithmetic subcircuits.",
+      "example": {
+        "kind": "training_input",
+        "name": "mod_mult_55",
+        "sha256": "dc42c2d600907cbba3b284398a0e5f4f456da765f87339e6b6763a0c799dd388",
+        "n_qubits": 9,
+        "total": 119,
+        "cx": 48,
+        "depth": 55
+      }
+    },
+    {
+      "family_group": "multi_control_toffoli",
+      "description": "Multi-controlled bit flips decomposed into CX, single-qubit and phase gates; ancilla choices change cancellation structure.",
+      "example": {
+        "kind": "training_input",
+        "name": "barenco_tof_3",
+        "sha256": "e6fb69e39cb232e5551322f10cbf9ef48852882dce8233f226db0e8126aabc92",
+        "n_qubits": 5,
+        "total": 58,
+        "cx": 24,
+        "depth": 45
+      }
+    },
+    {
+      "family_group": "phase_estimation",
+      "description": "Coherent phase estimation uses controlled powers of a unitary and an inverse Fourier transform.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "two-control-qubit phase-estimation unitary for a single-qubit RZ target."
+      }
+    },
+    {
+      "family_group": "qaoa",
+      "description": "Alternating cost-Hamiltonian and mixer layers, typically with repeated parameterized entanglers and one-qubit rotations.",
+      "example": {
+        "kind": "training_input",
+        "name": "qaoa_5",
+        "sha256": "452f1c0994472fa67ae593b8b532188dd871c38cc582b7aa1ba61dd7cfdf8fc2",
+        "n_qubits": 5,
+        "total": 285,
+        "cx": 42,
+        "depth": 192
+      }
+    },
+    {
+      "family_group": "quantum_gan",
+      "description": "Parameterized quantum generator circuits used in generative adversarial learning; ansatz details are input-specific.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "two-wire generator with RY/RZ layers and a CX entangler; classical training is outside the circuit."
+      }
+    },
+    {
+      "family_group": "reversible_alu",
+      "description": "Reversibly embedded arithmetic/logic-unit benchmark functions combining controlled arithmetic and logic.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "reversible one-bit ALU that uses control wires to select XOR or addition while retaining inputs."
+      }
+    },
+    {
+      "family_group": "reversible_comparators",
+      "description": "Legacy gt/comparator-style reversible functions; repeated controlled Boolean logic after decomposition.",
+      "example": {
+        "kind": "training_input",
+        "name": "4gt4-v0_78",
+        "sha256": "da672d276962d1b97c7d7506f02471f60edf7d991da8b530ab92925fca7c3639",
+        "n_qubits": 16,
+        "total": 347,
+        "cx": 109,
+        "depth": 185
+      }
+    },
+    {
+      "family_group": "reversible_decoder",
+      "description": "Decoder/enable benchmark functions reversibly embedded into basis-state permutations.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "two-to-four decoder writing four one-hot output wires while retaining its two inputs."
+      }
+    },
+    {
+      "family_group": "reversible_hamming",
+      "description": "Related legacy ham* reversible benchmark variants. The local grouping records lineage, not a complete truth-table specification.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "reversible parity-check network for a small Hamming-code syndrome; not a claimed reconstruction of a shipped ham* file."
+      }
+    },
+    {
+      "family_group": "reversible_misc_conservative",
+      "description": "A conservative bucket for legacy reversible functions with uncertain relationships, including Gray-code-like examples; not one homogeneous algorithm.",
+      "example": {
+        "kind": "training_input",
+        "name": "graycode6_47",
+        "sha256": "309c83da1fc07b9060d03fd6b7a6a33353162142e41ba37c63bd9d813c7f0260",
+        "n_qubits": 16,
+        "total": 5,
+        "cx": 5,
+        "depth": 5
+      }
+    },
+    {
+      "family_group": "reversible_rd",
+      "description": "Related legacy rd* reversible-function variants grouped conservatively; the local manifests do not specify their exact Boolean functions.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "reversible Boolean permutation network; not a claimed reconstruction of a shipped rd* truth table."
+      }
+    },
+    {
+      "family_group": "reversible_symmetry",
+      "description": "Related symmetry-function reversible benchmarks; local metadata does not provide every truth table.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "reversible predicate that toggles an output when a three-bit input has Hamming weight two."
+      }
+    },
+    {
+      "family_group": "reversible_urf",
+      "description": "Related legacy urf* reversible-function variants; exact functional specifications are absent from local grouping metadata.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "multiwire reversible truth-table permutation synthesized as controlled bit flips; not a claimed shipped urf* specification."
+      }
+    },
+    {
+      "family_group": "shor",
+      "description": "Coherent order-finding/factoring subroutines combine controlled modular arithmetic with Fourier-style processing.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "order-finding unitary for a small odd modulus, before measurement and classical factor extraction."
+      }
+    },
+    {
+      "family_group": "spin_simulation",
+      "description": "Trotter-like spin-evolution steps repeat local field rotations and interaction blocks; repetition creates merge/cancellation opportunities.",
+      "example": {
+        "kind": "training_input",
+        "name": "TFIM_step_10_4",
+        "sha256": "5a07b243219ddee1de63ad59626c714a9feea6cf77908f3e984add554203b3dd",
+        "n_qubits": 4,
+        "total": 312,
+        "cx": 12,
+        "depth": 124
+      }
+    },
+    {
+      "family_group": "square_root",
+      "description": "Legacy reversible square-root arithmetic/function examples; exact encodings and ancilla conventions differ by input.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "reversible integer square-root mapping retaining x and writing floor(sqrt(x)) to an output register."
+      }
+    },
+    {
+      "family_group": "variational_eigensolver",
+      "description": "Parameterized variational trial-state ansatz circuits with rotation and entangling layers; classical energy minimization is external.",
+      "example": {
+        "kind": "illustrative_only",
+        "description": "four-wire hardware-efficient ansatz with RY/RZ rotations and a CX chain."
+      }
+    }
+  ]
+}

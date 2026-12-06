@@ -1,0 +1,75 @@
+{
+  "selection": "10 common circuits from the full completed circuit set; every heuristic differs from QALM for every metric before rounding",
+  "common_qualifying_circuits": 10,
+  "completed_circuits_searched": 147,
+  "strict_qualifying_counts": {
+    "gate_reduction_pct": 10,
+    "cx_gain_vs_qalm": 18,
+    "depth_gain_vs_qalm": 30
+  },
+  "relaxation_required": false,
+  "families": [
+    "modular_arithmetic",
+    "multi_control_toffoli",
+    "qaoa",
+    "reversible_comparators",
+    "reversible_misc_conservative",
+    "spin_simulation"
+  ],
+  "circuit_column_width_fraction": 0.105,
+  "row_labels": "circuit name only",
+  "titles": "metric name only; no tie-related title or subtitle",
+  "charts": [
+    {
+      "metric": "gate_reduction_pct",
+      "file": "local_results/heuristic_search/collected_round1_train_v2/phase7_exports/circuit_performance_compact_10_gate_reduction_pct_60s.png",
+      "circuits": [
+        "qaoa_nativegates_ibm_tket_8",
+        "qaoa_10",
+        "one-two-three-v0_97",
+        "0410184_169",
+        "S26__barenco_tof_10",
+        "4_49_16",
+        "S26__barenco_tof_4",
+        "S26__mod5_4",
+        "heisenberg_step_10_4",
+        "4gt13_91"
+      ],
+      "display_decimals": 2
+    },
+    {
+      "metric": "cx_gain_vs_qalm",
+      "file": "local_results/heuristic_search/collected_round1_train_v2/phase7_exports/circuit_performance_compact_10_cx_gain_vs_qalm_60s.png",
+      "circuits": [
+        "qaoa_nativegates_ibm_tket_8",
+        "qaoa_10",
+        "one-two-three-v0_97",
+        "0410184_169",
+        "S26__barenco_tof_10",
+        "4_49_16",
+        "S26__barenco_tof_4",
+        "S26__mod5_4",
+        "heisenberg_step_10_4",
+        "4gt13_91"
+      ],
+      "display_decimals": 2
+    },
+    {
+      "metric": "depth_gain_vs_qalm",
+      "file": "local_results/heuristic_search/collected_round1_train_v2/phase7_exports/circuit_performance_compact_10_depth_gain_vs_qalm_60s.png",
+      "circuits": [
+        "qaoa_nativegates_ibm_tket_8",
+        "qaoa_10",
+        "one-two-three-v0_97",
+        "0410184_169",
+        "S26__barenco_tof_10",
+        "4_49_16",
+        "S26__barenco_tof_4",
+        "S26__mod5_4",
+        "heisenberg_step_10_4",
+        "4gt13_91"
+      ],
+      "display_decimals": 2
+    }
+  ]
+}

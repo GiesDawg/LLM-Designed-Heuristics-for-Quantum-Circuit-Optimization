@@ -1,0 +1,132 @@
+{
+"schema_version": 2,
+"batch_id": "Neon_round1",
+"proposals": [
+{
+"proposal_id": "Neon_qalm_static_twoway",
+"rationale": "Conservative static QALM baseline variant that isolates checked two-way rotation-merging ROQC during exploration exploitation while keeping the immutable default search policy and queue schedule unchanged. This tests whether stronger rotation merging uncovers additional cancellations across rotation-heavy subcircuits without altering exploration dynamics.",
+"expected_effects": {
+"total_gates": "Expected to improve on circuits with interleaved single-qubit rotations and entanglers where two-way merging collapses gates missed by one-way ROQC; neutral or slightly worse on rotation-sparse circuits if extra ROQC latency reduces completed rounds.",
+"cx_gates": "Uncertain; removing intervening rotations can indirectly expose CX cancellations, though internal selection remains total-gate driven and does not target CX directly.",
+"depth": "Uncertain; eliminating merged rotations may shorten critical paths, but gate-count reductions do not guarantee lower logical depth."
+},
+"risks": "Two-way ROQC adds per-call runtime overhead inside the fixed 60-second clock, which can reduce the number of exploration rounds and hurt performance on large or rotation-sparse circuits where two-way merging rarely triggers.",
+"params": {
+"two_way": 1
+},
+"optimizer": "qalm",
+"optimizer_params": {
+"kind": "default"
+}
+},
+{
+"proposal_id": "Neon_qalm_stall_guided",
+"rationale": "Adaptive QALM stall policy that enters exploration earlier at k=2 with lean initial branching (n_branch=2) and escalates pool, branch count, and k after 3-second stalls. Combines biased rewrite sampling favoring reducing and neutral rules plus CX sites (while retaining nonzero growing-rule weight for local-minimum escape), intermediate state enqueueing, two-way ROQC, and a lightweight gain-and-age-informed gate queue without depth-computation overhead.",
+"expected_effects": {
+"total_gates": "Expected to improve by accelerating early rounds, prioritizing promising rewrite classes and queued states, and widening or deepening search only after progress stalls.",
+"cx_gates": "May improve slightly because higher CX-site sampling weight focuses exploration near entangling structures where multi-gate cancellations often originate, though output acceptance remains strictly total-gate based.",
+"depth": "Uncertain; depth is intentionally omitted from queue priority to avoid per-state depth computation cost, so logical depth may decrease or increase as a byproduct of gate rewrites."
+},
+"risks": "Weighted sampling and intermediate enqueueing add sampling, duplicate, and queue bookkeeping overhead; tighter repeat_tol (1.2) may reject viable branches on constrained patterns; aggressive stall escalation can shift late-budget time into expensive wider/deeper ROQC rounds.",
+"params": {
+"greedy_k": 1,
+"n_branch": 2,
+"repeat_tol": 1.2,
+"enqueue": 1,
+"two_way": 1
+},
+"optimizer": "qalm",
+"optimizer_params": {
+"kind": "stall",
+"stall_s": 3,
+"max_k": 8,
+"max_pool": 4,
+"max_branch": 5,
+"gain_weight": 0.25,
+"age_weight": 0.001,
+"random_weight": 0.05,
+"reducing_weight": 2.5,
+"neutral_weight": 1.5,
+"growing_weight": 0.7,
+"cx_site_weight": 1.5
+}
+},
+{
+"proposal_id": "Neon_bandit_ducb_adaptive",
+"rationale": "Discounted UCB bandit configured with fixed_k=4, min_depth=1, max_depth=6, and local_only=0 so it selects online among both local and global arms spanning depths 1, 2, 4, and 6 based on normalized total-gate gain per elapsed second. Uses fast greedy_k=1 entry, smaller n_branch=2 for rapid arm feedback, faster reward discounting (0.85) to track nonstationary search phases, moderate UCB exploration (1.2), intermediate enqueueing, and two-way ROQC.",
+"expected_effects": {
+"total_gates": "May improve across heterogeneous circuit families by dynamically reallocating the 60-second budget toward whichever walk depth and locality yields the highest improvement rate on the current circuit.",
+"cx_gates": "Uncertain; global arms and two-way ROQC can unlock distant CX cancellations, but reward and incumbent selection optimize total gates rather than CX count.",
+"depth": "Uncertain; global rewrite arms may alter parallelism unpredictably, potentially increasing or decreasing logical depth independently of gate count."
+},
+"risks": "Evaluating eight local/global arms consumes part of the 60-second budget on unproductive strategies before UCB concentrates; sparse improvements late in a run can cause discounted estimates to decay toward uniform sampling; intermediate enqueueing increases queue pruning frequency.",
+"params": {
+"greedy_k": 1,
+"n_branch": 2,
+"fixed_k": 4,
+"repeat_tol": 1.2,
+"local_only": 0,
+"enqueue": 1,
+"two_way": 1
+},
+"optimizer": "bandit",
+"optimizer_params": {
+"ucb_exploration": 1.2,
+"discount": 0.85,
+"min_depth": 1,
+"max_depth": 6,
+"queue_limit": 1500,
+"queue_keep": 500
+}
+},
+{
+"proposal_id": "Neon_vns_hybrid_escape",
+"rationale": "Queue-free Variable Neighborhood Search that retains full greedy_k=2 preprocessing, then systematically shakes the incumbent from depth 1 up to 8 in unit steps with 6 trials per neighborhood, falling back to global neighborhoods (local_only=0, global_neighborhood=1) when local trials stall, and resetting immediately to depth 1 upon any verified improvement under two-way ROQC.",
+"expected_effects": {
+"total_gates": "May improve by eliminating priority-queue overhead and immediately exploiting newly discovered incumbents at small depths while providing structured escalation up to depth 8 for deeper local minima.",
+"cx_gates": "Uncertain; local-then-global shaking combined with two-way ROQC may expose structural CX reductions, though incumbent resets are governed purely by total-gate cost.",
+"depth": "Uncertain; concentrating shakes around the incumbent can either compact or serialize gate layers depending on which rewrites reduce total gates."
+},
+"risks": "Without a candidate queue, VNS cannot maintain multiple parallel trajectories and may spend substantial time on unsuccessful deep-neighborhood trials (depths 5 through 8) when a circuit requires multi-basin chaining rather than single-incumbent shakes.",
+"params": {
+"repeat_tol": 1.2,
+"local_only": 0,
+"two_way": 1
+},
+"optimizer": "vns",
+"optimizer_params": {
+"min_depth": 1,
+"max_depth": 8,
+"depth_step": 1,
+"trials_per_neighborhood": 6,
+"global_neighborhood": 1
+}
+},
+{
+"proposal_id": "Neon_annealing_multiscale_hop",
+"rationale": "Basin-hopping simulated annealing that pairs cost-scaled initial temperature (temperature_scale=0.025, minimum_temperature=0.5) and smooth geometric cooling (cooling_ratio=0.005) with fixed_k=3 and exp_increase=1 so each proposal uniformly samples rewrite walk length from 1 to 6 across global sites before two-way ROQC. This enables chained non-greedy basin hops to cross structural barriers while retaining the best total-gate circuit independently.",
+"expected_effects": {
+"total_gates": "May improve on circuits trapped in deep local minima where escaping requires accepting one or more slightly higher-cost post-ROQC basins before reaching a lower-gate structure; uncertain on circuits where greedy/queue search already finds reductions quickly.",
+"cx_gates": "Uncertain; global multi-depth basin hops can restructure entangling subcircuits, but Metropolis acceptance and best-circuit tracking use total-gate cost (cost_mode=0).",
+"depth": "Uncertain; accepting temporary cost increases and global rewrites does not constrain logical depth and may either compress or elongate critical paths."
+},
+"risks": "Spending part of the 60-second budget exploring higher-cost basins can yield fewer total-gate improvements if temperature_scale is too warm for a given circuit or if cooling finishes too early to escape late plateaus; global walks may also have lower local cancellation density.",
+"params": {
+"fixed_k": 3,
+"repeat_tol": 1.2,
+"exp_increase": 1,
+"local_only": 0,
+"two_way": 1
+},
+"optimizer": "annealing",
+"optimizer_params": {
+"initial_temperature": 0,
+"temperature_scale": 0.025,
+"minimum_temperature": 0.5,
+"cooling_ratio": 0.005,
+"proposal_depth": 3,
+"max_depth": 6
+}
+}
+]
+}

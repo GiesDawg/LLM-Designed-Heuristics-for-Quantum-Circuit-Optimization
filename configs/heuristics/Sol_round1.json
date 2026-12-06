@@ -1,0 +1,163 @@
+{
+  "schema_version": 2,
+  "batch_id": "Sol_round1",
+  "proposals": [
+    {
+      "proposal_id": "Sol_qalm_narrow_static",
+      "rationale": "Conservative static proposal: change only n_branch from three to two while retaining immutable default-policy decisions. Hypothesis: smaller expansion batches allow more completed rounds within 60 seconds, improving mean paired total-gate gain when the third branch contributes less than the opportunities displaced by its runtime.",
+      "expected_effects": {
+        "total_gates": "May decrease relative to default QALM if additional completed rounds compensate for reduced branching breadth.",
+        "cx_gates": "Uncertain; total-gate acceptance can favor improvements that leave CX unchanged or increase it.",
+        "depth": "Uncertain; narrower branching does not directly favor lower logical depth."
+      },
+      "risks": "Removing one branch can miss useful rewrite paths. More completed rounds do not guarantee more useful ROQC results or better committed checkpoints.",
+      "params": {
+        "greedy_k": 2,
+        "n_pool": 1,
+        "n_branch": 2,
+        "repeat_tol": 1.5,
+        "exp_increase": 0,
+        "strictly_reducing": 0,
+        "local_only": 1,
+        "two_way": 0,
+        "fixed_k": 0,
+        "enqueue": 0,
+        "cost_mode": 0
+      },
+      "optimizer": "qalm",
+      "optimizer_params": {
+        "kind": "default"
+      }
+    },
+    {
+      "proposal_id": "Sol_bandit_selective_global",
+      "rationale": "Test whether discounted improvement-per-second rewards can concentrate work on productive depth/locality arms. Use fixed k=3 with an explicit depth cap of five and allow global arms. A lower UCB coefficient and slower discount favor accumulated evidence; two branches and repeat_tol=1 limit expansion work. Bound the queue at 512 states and retain 192 after pruning.",
+      "expected_effects": {
+        "total_gates": "May decrease if adaptive allocation identifies productive arms early enough to recover its initial exploration cost.",
+        "cx_gates": "Global arms may expose CX cancellations, but total-gate rewards provide no separate CX preference.",
+        "depth": "May decrease when global rewrites simplify serial structure; otherwise unchanged or higher depth remains possible."
+      },
+      "risks": "Early noisy rewards may overconcentrate search. Trying global arms and maintaining reward statistics consume time, reduced attempt ceilings may abandon difficult steps, and queue pruning can discard useful stepping stones.",
+      "params": {
+        "greedy_k": 2,
+        "n_pool": 1,
+        "n_branch": 2,
+        "repeat_tol": 1,
+        "exp_increase": 0,
+        "strictly_reducing": 0,
+        "local_only": 0,
+        "two_way": 0,
+        "fixed_k": 3,
+        "enqueue": 0,
+        "cost_mode": 0
+      },
+      "optimizer": "bandit",
+      "optimizer_params": {
+        "ucb_exploration": 0.75,
+        "discount": 0.97,
+        "min_depth": 1,
+        "max_depth": 5,
+        "queue_limit": 512,
+        "queue_keep": 192
+      }
+    },
+    {
+      "proposal_id": "Sol_mcts_delayed_widening",
+      "rationale": "Test whether repeated evaluation of a compact tree yields better total-gate checkpoints than QALM branching. Use restrained progressive widening, a 768-node limit and 64 simulations between fixed-k restarts. Start at k=3 and enable horizon growth up to six at restarts. Enqueue raw walk states so queued alternatives can supply restart roots; retain local walks to constrain sampling work.",
+      "expected_effects": {
+        "total_gates": "May decrease if tree reuse identifies useful rewrite sequences and queued restart roots prevent repeated exploration of poor basins.",
+        "cx_gates": "Uncertain; backed-up total-gate improvement does not distinguish CX from single-qubit reductions.",
+        "depth": "Uncertain; deeper rewrite horizons can change logical depth in either direction."
+      },
+      "risks": "Tree bookkeeping and transposition handling may outweigh reuse within 60 seconds. Slow widening can miss useful actions, the node cap can prevent further expansion, and 64-simulation restarts may delay horizon growth. Enqueueing adds duplicate and pruning overhead.",
+      "params": {
+        "greedy_k": 2,
+        "n_pool": 1,
+        "n_branch": 3,
+        "repeat_tol": 1.5,
+        "exp_increase": 1,
+        "strictly_reducing": 0,
+        "local_only": 1,
+        "two_way": 0,
+        "fixed_k": 3,
+        "enqueue": 1,
+        "cost_mode": 0
+      },
+      "optimizer": "mcts",
+      "optimizer_params": {
+        "uct_exploration": 1.1,
+        "widening_exponent": 0.4,
+        "widening_coefficient": 0.75,
+        "tree_limit": 768,
+        "restart_interval": 64,
+        "max_depth": 6,
+        "queue_limit": 384,
+        "queue_keep": 128
+      }
+    },
+    {
+      "proposal_id": "Sol_vns_short_global_sweep",
+      "rationale": "Test whether reducing greedy preprocessing to k=1 leaves enough time for repeated VNS sweeps at rewrite depths one, three and five. Allow global fallback after unsuccessful local trials, use two trials per neighborhood, and enable two-way exploration ROQC. The hypothesis is that systematic neighborhood changes plus rotation merging recover reductions missed by the skipped second greedy pass.",
+      "expected_effects": {
+        "total_gates": "May decrease if neighborhood escapes and two-way rotation merging recover more gates than the omitted greedy pass would remove.",
+        "cx_gates": "Global fallback may find CX cancellations, but improvements could instead consist primarily of single-qubit gates.",
+        "depth": "May decrease when successful shakes remove serial gates; gate-count improvements alone do not establish a depth benefit."
+      },
+      "risks": "Skipping the second greedy pass can weaken the starting incumbent. Two trials may undersample each neighborhood, global sampling may be expensive, and two-way ROQC can consume time without providing additional reductions.",
+      "params": {
+        "greedy_k": 1,
+        "n_pool": 1,
+        "n_branch": 3,
+        "repeat_tol": 1.5,
+        "exp_increase": 0,
+        "strictly_reducing": 0,
+        "local_only": 0,
+        "two_way": 1,
+        "fixed_k": 2,
+        "enqueue": 0,
+        "cost_mode": 0
+      },
+      "optimizer": "vns",
+      "optimizer_params": {
+        "min_depth": 1,
+        "max_depth": 5,
+        "depth_step": 2,
+        "trials_per_neighborhood": 2,
+        "global_neighborhood": 1
+      }
+    },
+    {
+      "proposal_id": "Sol_annealing_cool_local_basins",
+      "rationale": "Test whether modest uphill basin acceptance improves total-gate output while retaining the global scored best independently. Use fixed-mode search with four-rewrite local proposals and two-way ROQC. Derive initial temperature as max(0.25, 0.008 times the absolute starting best cost), then cool geometrically to 0.005 of that temperature over the remaining shared runtime. Keep the internal objective aligned with total-gate ranking.",
+      "expected_effects": {
+        "total_gates": "May decrease if temporarily accepting slightly worse post-ROQC basins exposes later reductions unavailable from the current best.",
+        "cx_gates": "Uncertain; temperature and acceptance use total-gate cost, so lower-gate checkpoints can retain more CX.",
+        "depth": "Uncertain; accepted basin excursions and later gate reductions have no guaranteed relationship to logical depth."
+      },
+      "risks": "The temperature scale may be too cold to escape or too warm to use the budget efficiently. Four-rewrite local walks can miss distant opportunities, cooling may freeze an unproductive basin, and two-way ROQC overhead may reduce completed proposals. The minimum temperature bounds only initialization, not subsequent cooling.",
+      "params": {
+        "greedy_k": 2,
+        "n_pool": 1,
+        "n_branch": 3,
+        "repeat_tol": 1.5,
+        "exp_increase": 0,
+        "strictly_reducing": 0,
+        "local_only": 1,
+        "two_way": 1,
+        "fixed_k": 3,
+        "enqueue": 0,
+        "cost_mode": 0
+      },
+      "optimizer": "annealing",
+      "optimizer_params": {
+        "initial_temperature": 0,
+        "temperature_scale": 0.008,
+        "minimum_temperature": 0.25,
+        "cooling_ratio": 0.005,
+        "proposal_depth": 4,
+        "max_depth": 4,
+        "proposals_per_pass": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,622 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:qalm:heuristic-batch:v2",
+  "title": "Uniform optimizer heuristic proposal batch v2",
+  "description": "Structural contract. Also apply strict numeric types, duplicate-ID rejection, frozen-default expansion and the existing runner/policy validators as documented in docs/PHASE5_PROPOSALS.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "batch_id",
+    "proposals"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 2
+    },
+    "batch_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "proposals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/proposal"
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}(?![\\s\\S])"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "$ref": "#/$defs/text"
+        },
+        "model": {
+          "$ref": "#/$defs/text"
+        },
+        "response_id": {
+          "$ref": "#/$defs/text"
+        },
+        "generated_at": {
+          "$ref": "#/$defs/text",
+          "description": "Reported generation time; metadata only, no date parsing or execution."
+        },
+        "offline_cost_usd": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_gates",
+        "cx_gates",
+        "depth"
+      ],
+      "properties": {
+        "total_gates": {
+          "$ref": "#/$defs/text"
+        },
+        "cx_gates": {
+          "$ref": "#/$defs/text"
+        },
+        "depth": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Omitted fields inherit the frozen qalm_default_v1 vector; cost_mode selects internal incumbent cost, while external ranking remains mean total-gate gain.",
+      "properties": {
+        "greedy_k": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "default": 2
+        },
+        "n_pool": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "default": 1
+        },
+        "n_branch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "default": 3
+        },
+        "repeat_tol": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 3,
+          "default": 1.5
+        },
+        "fixed_k": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "default": 0
+        },
+        "local_only": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1
+        },
+        "enqueue": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0
+        },
+        "exp_increase": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0
+        },
+        "strictly_reducing": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0
+        },
+        "two_way": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0
+        },
+        "cost_mode": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0
+        }
+      }
+    },
+    "proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proposal_id",
+        "rationale",
+        "expected_effects",
+        "risks",
+        "params"
+      ],
+      "properties": {
+        "proposal_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "rationale": {
+          "$ref": "#/$defs/text"
+        },
+        "expected_effects": {
+          "$ref": "#/$defs/effects"
+        },
+        "risks": {
+          "$ref": "#/$defs/text"
+        },
+        "params": {
+          "$ref": "#/$defs/params"
+        },
+        "raw_response": {
+          "$ref": "#/$defs/text",
+          "description": "Optional original model response, preserved as inert text. Never a file path to open."
+        },
+        "optimizer": {
+          "type": "string",
+          "enum": [
+            "qalm",
+            "bandit",
+            "mcts",
+            "vns",
+            "annealing"
+          ],
+          "default": "qalm"
+        },
+        "optimizer_params": {
+          "type": "object",
+          "description": "Only hyperparameters belonging to the selected optimizer; omitted values inherit its defaults."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "optimizer"
+            ],
+            "properties": {
+              "optimizer": {
+                "const": "qalm"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "optimizer_params": {
+                "$ref": "#/$defs/qalm_optimizer_params"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "optimizer"
+            ],
+            "properties": {
+              "optimizer": {
+                "const": "bandit"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "optimizer_params": {
+                "$ref": "#/$defs/bandit_optimizer_params"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "optimizer"
+            ],
+            "properties": {
+              "optimizer": {
+                "const": "mcts"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "optimizer_params": {
+                "$ref": "#/$defs/mcts_optimizer_params"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "optimizer"
+            ],
+            "properties": {
+              "optimizer": {
+                "const": "vns"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "optimizer_params": {
+                "$ref": "#/$defs/vns_optimizer_params"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "optimizer"
+            ],
+            "properties": {
+              "optimizer": {
+                "const": "annealing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "optimizer_params": {
+                "$ref": "#/$defs/annealing_optimizer_params"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "required": [
+                "optimizer"
+              ]
+            }
+          },
+          "then": {
+            "properties": {
+              "optimizer_params": {
+                "$ref": "#/$defs/qalm_optimizer_params"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "qalm_optimizer_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "default",
+            "random",
+            "stall"
+          ],
+          "default": "default"
+        },
+        "stall_s": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 300,
+          "default": 2
+        },
+        "stop_after_stall_s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3600,
+          "default": 0
+        },
+        "max_k": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32,
+          "default": 8
+        },
+        "max_pool": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "default": 5
+        },
+        "max_branch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "default": 5
+        },
+        "exploit_every": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "default": 1
+        },
+        "restart_on_empty": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0
+        },
+        "gate_weight": {
+          "type": "number",
+          "minimum": -10,
+          "maximum": 10,
+          "default": 1
+        },
+        "cx_weight": {
+          "type": "number",
+          "minimum": -10,
+          "maximum": 10,
+          "default": 0
+        },
+        "depth_weight": {
+          "type": "number",
+          "minimum": -10,
+          "maximum": 10,
+          "default": 0
+        },
+        "age_weight": {
+          "type": "number",
+          "minimum": -10,
+          "maximum": 10,
+          "default": 0
+        },
+        "gain_weight": {
+          "type": "number",
+          "minimum": -10,
+          "maximum": 10,
+          "default": 0
+        },
+        "random_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "default": 0
+        },
+        "reducing_weight": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 100,
+          "default": 1
+        },
+        "neutral_weight": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 100,
+          "default": 1
+        },
+        "growing_weight": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 100,
+          "default": 1
+        },
+        "cx_site_weight": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 100,
+          "default": 1
+        },
+        "growth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.05,
+          "default": 0.05
+        }
+      },
+      "description": "QALM-specific settings. kind inherits default; choose random or stall to change the immutable default decision settings."
+    },
+    "bandit_optimizer_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ucb_exploration": {
+          "type": "number",
+          "default": 2.0,
+          "minimum": 0,
+          "maximum": 100
+        },
+        "discount": {
+          "type": "number",
+          "default": 0.95,
+          "minimum": 1e-06,
+          "maximum": 1
+        },
+        "min_depth": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 64
+        },
+        "max_depth": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 64
+        },
+        "queue_limit": {
+          "type": "integer",
+          "default": 2000,
+          "minimum": 2,
+          "maximum": 100000
+        },
+        "queue_keep": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 99999
+        }
+      }
+    },
+    "mcts_optimizer_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "uct_exploration": {
+          "type": "number",
+          "default": 2.0,
+          "minimum": 0,
+          "maximum": 100
+        },
+        "widening_exponent": {
+          "type": "number",
+          "default": 0.5,
+          "minimum": 0.01,
+          "maximum": 1
+        },
+        "widening_coefficient": {
+          "type": "number",
+          "default": 1.0,
+          "minimum": 0.01,
+          "maximum": 100
+        },
+        "tree_limit": {
+          "type": "integer",
+          "default": 2000,
+          "minimum": 2,
+          "maximum": 100000
+        },
+        "restart_interval": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "max_depth": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 64
+        },
+        "queue_limit": {
+          "type": "integer",
+          "default": 2000,
+          "minimum": 2,
+          "maximum": 100000
+        },
+        "queue_keep": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 99999
+        }
+      }
+    },
+    "vns_optimizer_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min_depth": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 64
+        },
+        "max_depth": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 64
+        },
+        "depth_step": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 64
+        },
+        "trials_per_neighborhood": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "global_neighborhood": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "annealing_optimizer_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "initial_temperature": {
+          "type": "number",
+          "default": 0.0,
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "temperature_scale": {
+          "type": "number",
+          "default": 0.05,
+          "minimum": 1e-09,
+          "maximum": 100
+        },
+        "minimum_temperature": {
+          "type": "number",
+          "default": 1.0,
+          "minimum": 1e-09,
+          "maximum": 1000000000
+        },
+        "cooling_ratio": {
+          "type": "number",
+          "default": 0.001,
+          "minimum": 1e-09,
+          "maximum": 1
+        },
+        "proposal_depth": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 64
+        },
+        "max_depth": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 64
+        },
+        "proposals_per_pass": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      }
+    }
+  }
+}

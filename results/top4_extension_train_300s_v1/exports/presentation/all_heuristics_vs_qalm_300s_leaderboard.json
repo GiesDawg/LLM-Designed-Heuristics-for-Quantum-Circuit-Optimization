@@ -1,0 +1,142 @@
+{
+  "chart": "All completed 300-second heuristics versus QALM, with gate reduction from input",
+  "campaign": "local_results/heuristic_search/top4_extension_train_300s_v1",
+  "source_sha256": {
+    "comparison": "283194ff47fce1de42ebba612524fd209e3d9e8a32e60f0fb8e68650f4dcfa34",
+    "evaluation": "d60def2301de2be7c6bd581e61d3849917d673626c9fda2957aa51c62d086a05",
+    "plan": "73a0842244dc10ce355818ac38d03848ee83d2d40ffaf37db2733ff854f39820",
+    "selection": "c11347af21da21b73001fa0b6c9d5ecc99d5b6bf1b75a40ef148ad8fe8b0932c",
+    "manifest": "5edf5c2315144e64026fa874c0ebdaaca7fa3b22db9d036ef242fde062a82244"
+  },
+  "config_sha256": {
+    "phase3_default_v1": "7f6fbc8d275e15295ebd498e3eba5ceda165e4b9b40fe032d1051391dbf89a99",
+    "proposal_8fd95b5d6dee2505cc4475f552ef6a7636473b7983f1c3268fc5d2aeb902c0d4": "ea5ae065bfd03df48c09d57d827f6052b626601f6e58026620faea7a37d914c6",
+    "proposal_317c9cea82bde0237c56d4894400e07c87891198600d8ac42c7e82ef2530d018": "a01a8887c645d91a40a233ba0161979ede8f52aa55b2e09e732f8f1d50759f4d",
+    "proposal_47f2863ed99092a69be7f0c88937debc17f757aac779b8ef9e5ef24d4e96e734": "d115d68f9bb4116d465a162c33d282d16f49f7cb95e9c29942d0944b220972ab",
+    "proposal_582d015a8d76211efa0df61b3ad43b706bb92cd1a4b531d2eccbd68e23f81acb": "43a64a8aa14f38218a3e97946eda9b5490f69f8d8fbd23efad56c7ac738dcbce",
+    "proposal_f871afa90bdfc5bcd606980d924c7b923f787faff998a3dc9d6d61df42741b49": "49a1254f288e6ce4e219eff45f9af7a12bdbe67743da3e6de82e0fa75924041f"
+  },
+  "budget_s": 300,
+  "circuits": 150,
+  "paired_cases": 299,
+  "seeds": [
+    0,
+    1
+  ],
+  "heuristics": 5,
+  "retained_seed_counts_per_circuit": [
+    1,
+    2
+  ],
+  "excluded_cases": [
+    {
+      "circuit": "sqn_258",
+      "seed": 1
+    }
+  ],
+  "columns": [
+    "Rank",
+    "Heuristic",
+    "Optimizer",
+    "Mean Gate Reduction\n(from input)",
+    "Mean Gate Gain\n(Primary ranker)",
+    "Mean CX Gain",
+    "Mean Depth Gain",
+    "Wins",
+    "Losses",
+    "Ties"
+  ],
+  "rows": [
+    {
+      "rank": 1,
+      "heuristic": "Neon_qalm_static_twoway",
+      "optimizer": "qalm",
+      "mean_gate_reduction_from_input_pct": 54.35420867980545,
+      "mean_gate_gain_pct": 2.546828703450416,
+      "mean_cx_gain_pct": 0.058702480990408736,
+      "mean_depth_gain_pct": 1.2902649871727259,
+      "wins": 78,
+      "losses": 7,
+      "ties": 65
+    },
+    {
+      "rank": 2,
+      "heuristic": "Sol_annealing_cool_local_basins",
+      "optimizer": "annealing",
+      "mean_gate_reduction_from_input_pct": 54.09460712962454,
+      "mean_gate_gain_pct": 2.196182055443322,
+      "mean_cx_gain_pct": 3.4584677576674325,
+      "mean_depth_gain_pct": -1.4320635233041188,
+      "wins": 80,
+      "losses": 16,
+      "ties": 54
+    },
+    {
+      "rank": 3,
+      "heuristic": "Neon_annealing_multiscale_hop",
+      "optimizer": "annealing",
+      "mean_gate_reduction_from_input_pct": 53.8924357890741,
+      "mean_gate_gain_pct": 1.529944661081744,
+      "mean_cx_gain_pct": 1.0080486016984325,
+      "mean_depth_gain_pct": -1.6291698335622564,
+      "wins": 65,
+      "losses": 20,
+      "ties": 65
+    },
+    {
+      "rank": 4,
+      "heuristic": "Neon_bandit_ducb_adaptive",
+      "optimizer": "bandit",
+      "mean_gate_reduction_from_input_pct": 53.996210475043746,
+      "mean_gate_gain_pct": 1.0904892337283545,
+      "mean_cx_gain_pct": 0.9643491465387457,
+      "mean_depth_gain_pct": -0.6664086003994109,
+      "wins": 78,
+      "losses": 19,
+      "ties": 53
+    },
+    {
+      "rank": 5,
+      "heuristic": "Opus_annealing_fixedk_lowtemp",
+      "optimizer": "annealing",
+      "mean_gate_reduction_from_input_pct": 53.59552776071864,
+      "mean_gate_gain_pct": 0.8630484393071843,
+      "mean_cx_gain_pct": 1.339565276166384,
+      "mean_depth_gain_pct": -2.7733573315154376,
+      "wins": 57,
+      "losses": 30,
+      "ties": 63
+    },
+    {
+      "rank": 6,
+      "heuristic": "QALM Baseline",
+      "optimizer": "qalm",
+      "mean_gate_reduction_from_input_pct": 53.49511912179049,
+      "mean_gate_gain_pct": 0.0,
+      "mean_cx_gain_pct": 0.0,
+      "mean_depth_gain_pct": 0.0,
+      "wins": null,
+      "losses": null,
+      "ties": null
+    }
+  ],
+  "tie_tolerance": 1e-12,
+  "ranking": "Mean total-gate gain relative to QALM; exact ties share rank.",
+  "aggregation": "Average retained seeds within each circuit, then weight all circuits equally for every method.",
+  "gate_reduction_formula": "100 * (input total gates - output total gates) / input total gates",
+  "gain_formula": "100 * (QALM metric - heuristic metric) / max(QALM metric, 1)",
+  "outcomes": "Circuit wins/losses/ties use seed-averaged paired total-gate gains versus QALM.",
+  "baseline_outcomes": "Not applicable: QALM is the reference, not a self-comparison.",
+  "selection": "Every heuristic evaluated in this 300-second campaign; proposals selected from the prior 60-second leaderboard.",
+  "batch_note": "QALM and Sol results reused from the original campaign; other methods ran in the extension.",
+  "png_pixels": [
+    4800,
+    1992
+  ],
+  "export_sha256": {
+    ".png": "71a29b1bc5e5881425b43f4589edfb958424f4b86971fea848a4e9832fb3ea66",
+    ".svg": "5b3798d257ba4159c6539f45b395f83a32c9edab4beca497fc16a69de4cd0442",
+    ".pdf": "012bdc5a2f5979f60c186b866517cd14bdd9b09e2b1233aac66bbf5b43a0795b",
+    ".csv": "19bbedf74e4cc30297dc6fba019d521edde7ec8a1e366d654822afbc58bb0a0f"
+  }
+}

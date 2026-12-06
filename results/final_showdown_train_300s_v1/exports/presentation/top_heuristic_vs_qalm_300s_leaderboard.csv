@@ -1,0 +1,3 @@
+rank,heuristic,optimizer,mean_gate_gain_pct,mean_cx_gain_pct,mean_depth_gain_pct,wins,losses,ties
+1,Sol_annealing_cool_local_basins,annealing,2.196182055443322,3.4584677576674325,-1.4320635233041188,80,16,54
+2,QALM Baseline,qalm,0.0,0.0,0.0,,,

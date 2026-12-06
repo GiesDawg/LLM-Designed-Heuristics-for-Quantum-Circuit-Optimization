@@ -1,0 +1,164 @@
+{
+  "comparison_sha256": "c5d2cfa887c83197af7bf3ade579abd8d5a4b0580b96006ad84f0696cc2b9710",
+  "evaluation_sha256": "65ed1964169b459495bfbbaa756e363de0a2e4b060280e97c9ce180c2575ffe1",
+  "heuristic": "Sol_annealing_cool_local_basins",
+  "policy_id": "proposal_8fd95b5d6dee2505cc4475f552ef6a7636473b7983f1c3268fc5d2aeb902c0d4",
+  "budget_s": 300,
+  "circuits": 150,
+  "paired_cases": 300,
+  "seeds": [
+    0,
+    1
+  ],
+  "retained_seed_counts_per_circuit": [
+    2
+  ],
+  "excluded_cases": 0,
+  "aggregation": "Mean paired normalized reductions across seeds within each circuit, then equally across circuits.",
+  "reduction_formula": "100 * (QALM - heuristic) / max(QALM, 1)",
+  "selection": "Same ten circuits and order as the supplied 60-second figures; values recalculated at 300 seconds.",
+  "metrics": [
+    {
+      "metric": "total",
+      "label": "Mean Gate Reduction",
+      "mean_reduction_pct": 2.196182055443322
+    },
+    {
+      "metric": "cx",
+      "label": "Mean CNOT Reduction",
+      "mean_reduction_pct": 3.4584677576674325
+    },
+    {
+      "metric": "depth",
+      "label": "Mean Depth Reduction",
+      "mean_reduction_pct": -1.4320635233041188
+    }
+  ],
+  "chart": "Three circuit metrics in one grouped comparison table",
+  "selection_sha256": "907b2fc48a59f1e775bc2979168c47e396a0e6c4d92b269504cf5753dd286885",
+  "displayed_circuits": 10,
+  "displayed_families": 6,
+  "displayed_paired_cases": 20,
+  "families": [
+    "modular_arithmetic",
+    "multi_control_toffoli",
+    "qaoa",
+    "reversible_comparators",
+    "reversible_misc_conservative",
+    "spin_simulation"
+  ],
+  "columns": [
+    "circuit",
+    "qalm_gate_reduction_from_input_pct",
+    "heuristic_gate_reduction_from_input_pct",
+    "qalm_cx_gain_vs_qalm_pct",
+    "heuristic_cx_gain_vs_qalm_pct",
+    "qalm_depth_gain_vs_qalm_pct",
+    "heuristic_depth_gain_vs_qalm_pct"
+  ],
+  "rows": [
+    {
+      "circuit": "qaoa_nativegates_ibm_tket_8",
+      "qalm_gate_reduction_from_input_pct": 87.02346041055719,
+      "heuristic_gate_reduction_from_input_pct": 88.92961876832844,
+      "qalm_cx_gain_vs_qalm_pct": 0.0,
+      "heuristic_cx_gain_vs_qalm_pct": 0.5952380952380952,
+      "qalm_depth_gain_vs_qalm_pct": 0.0,
+      "heuristic_depth_gain_vs_qalm_pct": 9.519675925925926
+    },
+    {
+      "circuit": "qaoa_10",
+      "qalm_gate_reduction_from_input_pct": 64.03508771929825,
+      "heuristic_gate_reduction_from_input_pct": 66.3157894736842,
+      "qalm_cx_gain_vs_qalm_pct": 0.0,
+      "heuristic_cx_gain_vs_qalm_pct": 15.000000000000002,
+      "qalm_depth_gain_vs_qalm_pct": 0.0,
+      "heuristic_depth_gain_vs_qalm_pct": 25.113636363636367
+    },
+    {
+      "circuit": "one-two-three-v0_97",
+      "qalm_gate_reduction_from_input_pct": 52.30414746543779,
+      "heuristic_gate_reduction_from_input_pct": 54.03225806451613,
+      "qalm_cx_gain_vs_qalm_pct": 0.0,
+      "heuristic_cx_gain_vs_qalm_pct": 8.32406377456433,
+      "qalm_depth_gain_vs_qalm_pct": 0.0,
+      "heuristic_depth_gain_vs_qalm_pct": 7.722059215790877
+    },
+    {
+      "circuit": "0410184_169",
+      "qalm_gate_reduction_from_input_pct": 44.490358126721766,
+      "heuristic_gate_reduction_from_input_pct": 46.005509641873275,
+      "qalm_cx_gain_vs_qalm_pct": 0.0,
+      "heuristic_cx_gain_vs_qalm_pct": 5.487804878048781,
+      "qalm_depth_gain_vs_qalm_pct": 0.0,
+      "heuristic_depth_gain_vs_qalm_pct": -0.34704147145583897
+    },
+    {
+      "circuit": "S26__barenco_tof_10",
+      "qalm_gate_reduction_from_input_pct": 44.99999999999999,
+      "heuristic_gate_reduction_from_input_pct": 48.22222222222222,
+      "qalm_cx_gain_vs_qalm_pct": 0.0,
+      "heuristic_cx_gain_vs_qalm_pct": 12.713509316770185,
+      "qalm_depth_gain_vs_qalm_pct": 0.0,
+      "heuristic_depth_gain_vs_qalm_pct": 8.701725051996249
+    },
+    {
+      "circuit": "4_49_16",
+      "qalm_gate_reduction_from_input_pct": 51.97568389057751,
+      "heuristic_gate_reduction_from_input_pct": 52.43161094224924,
+      "qalm_cx_gain_vs_qalm_pct": 0.0,
+      "heuristic_cx_gain_vs_qalm_pct": 0.7575757575757576,
+      "qalm_depth_gain_vs_qalm_pct": 0.0,
+      "heuristic_depth_gain_vs_qalm_pct": -0.4023643355647345
+    },
+    {
+      "circuit": "S26__barenco_tof_4",
+      "qalm_gate_reduction_from_input_pct": 45.614035087719294,
+      "heuristic_gate_reduction_from_input_pct": 41.22807017543859,
+      "qalm_cx_gain_vs_qalm_pct": 0.0,
+      "heuristic_cx_gain_vs_qalm_pct": -20.833333333333332,
+      "qalm_depth_gain_vs_qalm_pct": 0.0,
+      "heuristic_depth_gain_vs_qalm_pct": -13.392857142857142
+    },
+    {
+      "circuit": "S26__mod5_4",
+      "qalm_gate_reduction_from_input_pct": 61.904761904761905,
+      "heuristic_gate_reduction_from_input_pct": 61.904761904761905,
+      "qalm_cx_gain_vs_qalm_pct": 0.0,
+      "heuristic_cx_gain_vs_qalm_pct": 0.0,
+      "qalm_depth_gain_vs_qalm_pct": 0.0,
+      "heuristic_depth_gain_vs_qalm_pct": -8.333333333333332
+    },
+    {
+      "circuit": "heisenberg_step_10_4",
+      "qalm_gate_reduction_from_input_pct": 89.97961956521739,
+      "heuristic_gate_reduction_from_input_pct": 89.91168478260869,
+      "qalm_cx_gain_vs_qalm_pct": 0.0,
+      "heuristic_cx_gain_vs_qalm_pct": -3.7698412698412698,
+      "qalm_depth_gain_vs_qalm_pct": 0.0,
+      "heuristic_depth_gain_vs_qalm_pct": -1.4182316118935838
+    },
+    {
+      "circuit": "4gt13_91",
+      "qalm_gate_reduction_from_input_pct": 60.59602649006622,
+      "heuristic_gate_reduction_from_input_pct": 59.27152317880795,
+      "qalm_cx_gain_vs_qalm_pct": 0.0,
+      "heuristic_cx_gain_vs_qalm_pct": -7.6923076923076925,
+      "qalm_depth_gain_vs_qalm_pct": 0.0,
+      "heuristic_depth_gain_vs_qalm_pct": 3.041666666666667
+    }
+  ],
+  "gate_reduction_formula": "Mean across seeds of 100 * (input total gates - output total gates) / input total gates.",
+  "cx_depth_gain_formula": "Mean across paired seeds of 100 * (QALM metric - heuristic metric) / max(QALM metric, 1).",
+  "highlighting": "Higher reduction or gain within each circuit/metric pair; ties within 1e-10 percentage points share the highlight.",
+  "png_pixels": [
+    3840,
+    2160
+  ],
+  "export_sha256": {
+    ".png": "9fbca1c0a70531a35ac14d6f238cd0e2f61a0516e324123d3eeb81fede9b1e84",
+    ".svg": "161d87c49e94d2252ab22c01ba576d9721677d62ba5f5ad1fb540a76bf76734b",
+    ".pdf": "ca2116ee85f9a4db1c5af840bc583771f2538aa35e9888be0387de2c6edf5c97",
+    ".csv": "5fbb308db0e4666c3f69a461d1fafe9cad9b29d87ba81cc3903e372b36713092"
+  }
+}

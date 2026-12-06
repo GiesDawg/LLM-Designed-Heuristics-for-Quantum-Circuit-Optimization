@@ -1,0 +1,46 @@
+{
+  "version": "phase7_shared_verified_cases_v1",
+  "scope": "revised shared verified training cohort only",
+  "best_observed_proposal_ids": [
+    "proposal_8fd95b5d6dee2505cc4475f552ef6a7636473b7983f1c3268fc5d2aeb902c0d4"
+  ],
+  "best_mean_gate_gain_pct": 1.4236584127203573,
+  "baseline_has_highest_mean_gate_score": false,
+  "best_proposals_tie_baseline": false,
+  "top_k_including_cutoff_ties": [
+    "proposal_8fd95b5d6dee2505cc4475f552ef6a7636473b7983f1c3268fc5d2aeb902c0d4",
+    "proposal_317c9cea82bde0237c56d4894400e07c87891198600d8ac42c7e82ef2530d018",
+    "proposal_47f2863ed99092a69be7f0c88937debc17f757aac779b8ef9e5ef24d4e96e734"
+  ],
+  "pointwise_interval_excludes_zero_for_best": true,
+  "held_out_generalization_established": false,
+  "pareto_policy_ids_including_baseline": [
+    "proposal_8fd95b5d6dee2505cc4475f552ef6a7636473b7983f1c3268fc5d2aeb902c0d4",
+    "proposal_317c9cea82bde0237c56d4894400e07c87891198600d8ac42c7e82ef2530d018"
+  ],
+  "config_exports": {
+    "proposal_47f2863ed99092a69be7f0c88937debc17f757aac779b8ef9e5ef24d4e96e734": {
+      "file": "configs/H03_proposal_47f2863ed99092a69be7f0c88937debc17f757aac779b8ef9e5ef24d4e96e734.json",
+      "file_sha256": "10951745a9481702900652734ff65ccb58e38eebed66cf6de40ee82f2d9cf36f",
+      "canonical_config_sha256": "60ff2a1018d904875a3fa2def8c04d76331f73dbc275f8388b6213709e8d9abf",
+      "original_config": "../configs/proposal_47f2863ed99092a69be7f0c88937debc17f757aac779b8ef9e5ef24d4e96e734.json",
+      "method": "Neon_annealing_multiscale_hop"
+    },
+    "proposal_8fd95b5d6dee2505cc4475f552ef6a7636473b7983f1c3268fc5d2aeb902c0d4": {
+      "file": "configs/H01_proposal_8fd95b5d6dee2505cc4475f552ef6a7636473b7983f1c3268fc5d2aeb902c0d4.json",
+      "file_sha256": "bc8fc4576748b6651b260704ece715bb20c68193a354de18665a35576e9bcd24",
+      "canonical_config_sha256": "57b333fb8f4c2b1052ca86378d162777a04048790346155e417202c1ec3f034a",
+      "original_config": "../configs/proposal_8fd95b5d6dee2505cc4475f552ef6a7636473b7983f1c3268fc5d2aeb902c0d4.json",
+      "method": "Sol_annealing_cool_local_basins"
+    },
+    "proposal_317c9cea82bde0237c56d4894400e07c87891198600d8ac42c7e82ef2530d018": {
+      "file": "configs/H02_proposal_317c9cea82bde0237c56d4894400e07c87891198600d8ac42c7e82ef2530d018.json",
+      "file_sha256": "839013ad5da63e71591eaf2ce34c71a849638412fb13bc623b1225a9dfa0e8b8",
+      "canonical_config_sha256": "5bc9394737dd6ec229e587b0034cbed94d8cab87fbd62cf01906eb58a29cbefd",
+      "original_config": "../configs/proposal_317c9cea82bde0237c56d4894400e07c87891198600d8ac42c7e82ef2530d018.json",
+      "method": "Neon_qalm_static_twoway"
+    }
+  },
+  "evidence": "analysis.json; tables/per_run.csv; ../evaluation/evaluation.json",
+  "original_complete_batch_promotion_claim": false
+}

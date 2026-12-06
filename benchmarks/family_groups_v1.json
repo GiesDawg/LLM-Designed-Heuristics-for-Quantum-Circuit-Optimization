@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "review": {
+    "method": "source-manifest and normalized-operation audit with conservative manual family consolidation",
+    "rationale": "Whole algorithm families and named RevLib variant clusters are indivisible. Uncertain legacy reversible examples remain one conservative group. Group identities are explicit below; no runtime name-based classification or outcome-based assignment.",
+    "limits": "Operation signatures detect textual/numeric copies, not general equivalence. Uncertain upstream relationships remain possible; this is not a fresh unexposed test corpus."
+  },
+  "sources": {
+    "S248": "GUOQ benchmarks/nam_rz commit 8c4c3a5a6dfc9f7fc375ec16c2180139f0a8cb1a; artifact fetch script",
+    "S26": "Quartz/Nam benchmark copy shipped in QALM artifact",
+    "S26PP": "artifact rotation-merged counterpart of S26"
+  },
+  "preprocessing": {
+    "S248": "Upstream Nam/RZ decomposition; preserve exact shipped input. Earlier upstream transformations not fully documented.",
+    "S26": "Shipped Nam gate decomposition; preserve original declared registers; no new preprocessing.",
+    "S26PP": "Shipped rotation merging of same-name S26 circuit; grouping reference only."
+  },
+  "exposure": {
+    "development": "All Phase 1-3 development families pinned to training.",
+    "historical": "S248 published and local reproduction outputs were available before this split; 31 historical-failure rechecks also occurred. No pristine unseen-data claim is possible.",
+    "held_out_claim": "Whole-family holdout from the forthcoming proposal/selection loop only. No Phase 4 test optimization, test outcomes or leaderboard feedback is supplied to that loop. Audit input metadata only.",
+    "future": "Fresh generated families are needed for a stronger prospective generalization claim."
+  },
+  "groups": [
+    {
+      "id": "adders",
+      "split": "validation",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:adder_4",
+        "S248:adder_8",
+        "S248:adder_9",
+        "S248:csla_mux_3",
+        "S248:csum_mux_9",
+        "S248:qcla_adder_10",
+        "S248:rc_adder_6",
+        "S248:vbe_adder_3",
+        "S26:adder_8",
+        "S26:csla_mux_3",
+        "S26:csum_mux_9",
+        "S26:qcla_adder_10",
+        "S26:rc_adder_6",
+        "S26:vbe_adder_3",
+        "S26PP:adder_8",
+        "S26PP:csla_mux_3",
+        "S26PP:csum_mux_9",
+        "S26PP:qcla_adder_10",
+        "S26PP:rc_adder_6",
+        "S26PP:vbe_adder_3"
+      ]
+    },
+    {
+      "id": "amplitude_estimation",
+      "split": "test",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:ae_nativegates_ibm_tket_8"
+      ]
+    },
+    {
+      "id": "finite_field_multiplier",
+      "split": "train",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:gf2^10_mult",
+        "S248:gf2^4_mult",
+        "S248:gf2^5_mult",
+        "S248:gf2^6_mult",
+        "S248:gf2^7_mult",
+        "S248:gf2^8_mult",
+        "S248:gf2^9_mult",
+        "S26:gf2^10_mult",
+        "S26:gf2^4_mult",
+        "S26:gf2^5_mult",
+        "S26:gf2^6_mult",
+        "S26:gf2^7_mult",
+        "S26:gf2^8_mult",
+        "S26:gf2^9_mult",
+        "S26PP:gf2^10_mult",
+        "S26PP:gf2^4_mult",
+        "S26PP:gf2^5_mult",
+        "S26PP:gf2^6_mult",
+        "S26PP:gf2^7_mult",
+        "S26PP:gf2^8_mult",
+        "S26PP:gf2^9_mult"
+      ]
+    },
+    {
+      "id": "fourier_transform",
+      "split": "test",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:qe_qft_4",
+        "S248:qe_qft_5",
+        "S248:qft_10_quest",
+        "S248:qft_20",
+        "S248:qft_5",
+        "S248:qft_nativegates_ibm_tket_8",
+        "S248:qftentangled_nativegates_ibm_tket_8"
+      ]
+    },
+    {
+      "id": "ground_state_estimation",
+      "split": "test",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:ground_state_estimation_10"
+      ]
+    },
+    {
+      "id": "grover_search",
+      "split": "validation",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:grover_pigeon3"
+      ]
+    },
+    {
+      "id": "hidden_linear_function",
+      "split": "test",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:hlf_10",
+        "S248:hlf_5"
+      ]
+    },
+    {
+      "id": "hidden_weighted_bit",
+      "split": "test",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:hwb4_49",
+        "S248:hwb5_53",
+        "S248:hwb6",
+        "S248:hwb6_56",
+        "S248:hwb7_59",
+        "S248:hwb8_113",
+        "S248:hwb9_119"
+      ]
+    },
+    {
+      "id": "integer_multiplier",
+      "split": "validation",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:muliply_5",
+        "S248:multiply_10"
+      ]
+    },
+    {
+      "id": "modular_arithmetic",
+      "split": "train",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:4mod5-bdd_287",
+        "S248:4mod5-v0_18",
+        "S248:4mod5-v0_19",
+        "S248:4mod5-v0_20",
+        "S248:4mod5-v1_22",
+        "S248:4mod5-v1_23",
+        "S248:4mod5-v1_24",
+        "S248:4mod7-v0_94",
+        "S248:4mod7-v1_96",
+        "S248:mod10_171",
+        "S248:mod10_176",
+        "S248:mod5_4",
+        "S248:mod5adder_127",
+        "S248:mod5d1_63",
+        "S248:mod5d2_64",
+        "S248:mod5mils_65",
+        "S248:mod8-10_177",
+        "S248:mod8-10_178",
+        "S248:mod_mult_55",
+        "S248:mod_red_21",
+        "S248:plus63mod4096_163",
+        "S248:plus63mod8192_164",
+        "S248:qcla_com_7",
+        "S248:qcla_mod_7",
+        "S26:mod5_4",
+        "S26:mod_mult_55",
+        "S26:mod_red_21",
+        "S26:qcla_com_7",
+        "S26:qcla_mod_7",
+        "S26PP:mod5_4",
+        "S26PP:mod_mult_55",
+        "S26PP:mod_red_21",
+        "S26PP:qcla_com_7",
+        "S26PP:qcla_mod_7"
+      ]
+    },
+    {
+      "id": "multi_control_toffoli",
+      "split": "train",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:barenco_tof_10",
+        "S248:barenco_tof_3",
+        "S248:barenco_tof_4",
+        "S248:barenco_tof_5",
+        "S248:tof_10",
+        "S248:tof_3",
+        "S248:tof_4",
+        "S248:tof_5",
+        "S26:barenco_tof_10",
+        "S26:barenco_tof_3",
+        "S26:barenco_tof_4",
+        "S26:barenco_tof_5",
+        "S26:tof_10",
+        "S26:tof_3",
+        "S26:tof_4",
+        "S26:tof_5",
+        "S26PP:barenco_tof_10",
+        "S26PP:barenco_tof_3",
+        "S26PP:barenco_tof_4",
+        "S26PP:barenco_tof_5",
+        "S26PP:tof_10",
+        "S26PP:tof_3",
+        "S26PP:tof_4",
+        "S26PP:tof_5"
+      ]
+    },
+    {
+      "id": "phase_estimation",
+      "split": "test",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:qpeexact_nativegates_ibm_tket_8",
+        "S248:qpeinexact_nativegates_ibm_tket_8"
+      ]
+    },
+    {
+      "id": "qaoa",
+      "split": "train",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:portfolioqaoa_nativegates_ibm_tket_8",
+        "S248:qaoa_10",
+        "S248:qaoa_5",
+        "S248:qaoa_n10_p4",
+        "S248:qaoa_n14_p4",
+        "S248:qaoa_n20_p4",
+        "S248:qaoa_n30_p4",
+        "S248:qaoa_n4_p4",
+        "S248:qaoa_n6_p4",
+        "S248:qaoa_n8_p4",
+        "S248:qaoa_nativegates_ibm_tket_8"
+      ]
+    },
+    {
+      "id": "quantum_gan",
+      "split": "test",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:qgan_nativegates_ibm_tket_8"
+      ]
+    },
+    {
+      "id": "reversible_alu",
+      "split": "test",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:alu-bdd_288",
+        "S248:alu-v0_26",
+        "S248:alu-v0_27",
+        "S248:alu-v1_28",
+        "S248:alu-v1_29",
+        "S248:alu-v2_30",
+        "S248:alu-v2_31",
+        "S248:alu-v2_32",
+        "S248:alu-v2_33",
+        "S248:alu-v3_34",
+        "S248:alu-v3_35",
+        "S248:alu-v4_36",
+        "S248:alu-v4_37",
+        "S248:mini-alu_167",
+        "S248:mini_alu_305",
+        "S248:qiskit-alu-v0_26"
+      ]
+    },
+    {
+      "id": "reversible_comparators",
+      "split": "train",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:4gt10-v1_81",
+        "S248:4gt11_83",
+        "S248:4gt11_84",
+        "S248:4gt12-v0_86",
+        "S248:4gt12-v0_87",
+        "S248:4gt12-v0_88",
+        "S248:4gt12-v1_89",
+        "S248:4gt13-v1_93",
+        "S248:4gt13_90",
+        "S248:4gt13_91",
+        "S248:4gt13_92",
+        "S248:4gt4-v0_72",
+        "S248:4gt4-v0_73",
+        "S248:4gt4-v0_78",
+        "S248:4gt4-v0_79",
+        "S248:4gt4-v0_80",
+        "S248:4gt4-v1_74",
+        "S248:4gt5_76",
+        "S248:4gt5_77"
+      ]
+    },
+    {
+      "id": "reversible_decoder",
+      "split": "validation",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:decod24-bdd_294",
+        "S248:decod24-enable_126",
+        "S248:decod24-v0_38",
+        "S248:decod24-v1_41",
+        "S248:decod24-v2_43",
+        "S248:decod24-v3_45"
+      ]
+    },
+    {
+      "id": "reversible_hamming",
+      "split": "test",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:ham15-high",
+        "S248:ham15-low",
+        "S248:ham15-med",
+        "S248:ham15_107",
+        "S248:ham3_102",
+        "S248:ham7_104"
+      ]
+    },
+    {
+      "id": "reversible_misc_conservative",
+      "split": "train",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. All uncertain legacy reversible examples conservatively kept together.",
+      "members": [
+        "S248:0410184_169",
+        "S248:3_17_13",
+        "S248:4_49_16",
+        "S248:C17_204",
+        "S248:adr4_197",
+        "S248:aj-e11_165",
+        "S248:clip_206",
+        "S248:cm152a_212",
+        "S248:cm42a_207",
+        "S248:cm82a_208",
+        "S248:cm85a_209",
+        "S248:cnt3-5_179",
+        "S248:cnt3-5_180",
+        "S248:co14_215",
+        "S248:con1_216",
+        "S248:cycle10_2_110",
+        "S248:dc1_220",
+        "S248:dc2_222",
+        "S248:dist_223",
+        "S248:ex-1_166",
+        "S248:ex1_226",
+        "S248:ex2_227",
+        "S248:ex3_229",
+        "S248:f2_232",
+        "S248:graycode6_47",
+        "S248:inc_237",
+        "S248:life_238",
+        "S248:majority_239",
+        "S248:max46_240",
+        "S248:miller_11",
+        "S248:misex1_241",
+        "S248:mlp4_245",
+        "S248:one-two-three-v0_97",
+        "S248:one-two-three-v0_98",
+        "S248:one-two-three-v1_99",
+        "S248:one-two-three-v2_100",
+        "S248:one-two-three-v3_101",
+        "S248:pm1_249",
+        "S248:qiskit-3_17_13",
+        "S248:radd_250",
+        "S248:root_255",
+        "S248:sao2_257",
+        "S248:sf_274",
+        "S248:sf_276",
+        "S248:sqn_258",
+        "S248:squar5_261",
+        "S248:sys6-v0_111",
+        "S248:wim_266",
+        "S248:xor5_254",
+        "S248:z4_268"
+      ]
+    },
+    {
+      "id": "reversible_rd",
+      "split": "validation",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:rd32-v0_66",
+        "S248:rd32-v1_68",
+        "S248:rd32_270",
+        "S248:rd53_130",
+        "S248:rd53_131",
+        "S248:rd53_133",
+        "S248:rd53_135",
+        "S248:rd53_138",
+        "S248:rd53_251",
+        "S248:rd53_311",
+        "S248:rd73_140",
+        "S248:rd73_252",
+        "S248:rd84_142",
+        "S248:rd84_253"
+      ]
+    },
+    {
+      "id": "reversible_symmetry",
+      "split": "test",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:9symml_195",
+        "S248:sym10_262",
+        "S248:sym6_145",
+        "S248:sym6_316",
+        "S248:sym9_146",
+        "S248:sym9_148",
+        "S248:sym9_193"
+      ]
+    },
+    {
+      "id": "reversible_urf",
+      "split": "test",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:urf1_149",
+        "S248:urf1_278",
+        "S248:urf2_152",
+        "S248:urf2_277",
+        "S248:urf3_155",
+        "S248:urf3_279",
+        "S248:urf4_187",
+        "S248:urf5_158",
+        "S248:urf5_280",
+        "S248:urf6_160"
+      ]
+    },
+    {
+      "id": "shor",
+      "split": "validation",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:shor_15_7"
+      ]
+    },
+    {
+      "id": "spin_simulation",
+      "split": "train",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:TFIM_step_100_16",
+        "S248:TFIM_step_100_32",
+        "S248:TFIM_step_100_4",
+        "S248:TFIM_step_100_8",
+        "S248:TFIM_step_10_4",
+        "S248:TFIM_step_20_4",
+        "S248:TFIM_step_30_4",
+        "S248:TFIM_step_40_4",
+        "S248:TFIM_step_50_4",
+        "S248:TFIM_step_60_4",
+        "S248:TFIM_step_70_4",
+        "S248:TFIM_step_80_4",
+        "S248:TFIM_step_90_4",
+        "S248:XY_step_100_4",
+        "S248:XY_step_100_8",
+        "S248:heisenberg_step_10_4",
+        "S248:heisenberg_step_15_4",
+        "S248:heisenberg_step_20_4",
+        "S248:heisenberg_step_25_4",
+        "S248:heisenberg_step_30_4",
+        "S248:heisenberg_step_35_4",
+        "S248:heisenberg_step_40_4",
+        "S248:heisenberg_step_45_4",
+        "S248:heisenberg_step_50_4",
+        "S248:heisenberg_step_50_8",
+        "S248:heisenberg_step_5_4",
+        "S248:ising_model_10",
+        "S248:ising_model_13",
+        "S248:ising_model_16"
+      ]
+    },
+    {
+      "id": "square_root",
+      "split": "test",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:sqrt8_260",
+        "S248:square_root_7"
+      ]
+    },
+    {
+      "id": "variational_eigensolver",
+      "split": "validation",
+      "evidence": "Cross-suite same-name/raw/rotation-merged variants consolidated; normalized-operation signatures checked. Shared algorithm or RevLib variant lineage; all sizes, parameters and spellings kept together.",
+      "members": [
+        "S248:portfoliovqe_nativegates_ibm_tket_8",
+        "S248:vqe_4",
+        "S248:vqe_nativegates_ibm_tket_8",
+        "S248:vqe_uccsd_n4",
+        "S248:vqe_uccsd_n6",
+        "S248:vqe_uccsd_n8"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "schema_version": 2,
+  "batch_id": "phase5_uniform_collection_example_v3",
+  "proposals": [
+    {
+      "proposal_id": "example_default_reference",
+      "source": {
+        "provider": "local",
+        "model": "handwritten_example"
+      },
+      "rationale": "Unchanged reference illustrating full default inheritance. This maps to the timed baseline rather than requiring another default execution.",
+      "expected_effects": {
+        "total_gates": "Reference behavior; no improvement hypothesized.",
+        "cx_gates": "Reference behavior.",
+        "depth": "Reference behavior."
+      },
+      "risks": "This is a format example, not an outside-model submission or performance result.",
+      "params": {},
+      "optimizer": "qalm",
+      "optimizer_params": {}
+    },
+    {
+      "proposal_id": "example_static_fixed3",
+      "source": {
+        "provider": "local",
+        "model": "handwritten_example"
+      },
+      "rationale": "Keep the original policy decisions but expand two candidates at fixed rewrite length three. Test whether repeated local exploration at one length uses a short budget effectively.",
+      "expected_effects": {
+        "total_gates": "May reduce gates when broader candidate coverage finds useful three-rewrite paths.",
+        "cx_gates": "Uncertain; the objective still counts all gates equally.",
+        "depth": "Uncertain; extra gate reductions may or may not shorten critical paths."
+      },
+      "risks": "Larger pools increase branching and ROQC work. Fixed k can miss longer paths.",
+      "params": {
+        "n_pool": 2,
+        "fixed_k": 3
+      },
+      "optimizer": "qalm",
+      "optimizer_params": {
+        "kind": "default"
+      }
+    },
+    {
+      "proposal_id": "example_stall_weighted",
+      "source": {
+        "provider": "local",
+        "model": "handwritten_example"
+      },
+      "rationale": "Start with cheap exploration and escalate pool, branches and k after stalls. Prefer reducing rules and modest CX/depth-aware queue priorities while retaining the total-gate output objective.",
+      "expected_effects": {
+        "total_gates": "May improve by spending more work only after inexpensive search stalls.",
+        "cx_gates": "A small positive CX queue weight may favor useful lower-CX expansion points.",
+        "depth": "A small positive depth queue weight may favor shallower expansion points."
+      },
+      "risks": "Scheduling can increase expensive ROQC work late in the budget; queue preferences do not guarantee better output metrics.",
+      "params": {},
+      "optimizer": "qalm",
+      "optimizer_params": {
+        "kind": "stall",
+        "stall_s": 2,
+        "max_k": 8,
+        "max_pool": 5,
+        "max_branch": 5,
+        "cx_weight": 0.1,
+        "depth_weight": 0.02,
+        "age_weight": 0.001,
+        "gain_weight": 0.1,
+        "reducing_weight": 3,
+        "cx_site_weight": 2
+      }
+    },
+    {
+      "proposal_id": "example_random_deferred",
+      "source": {
+        "provider": "local",
+        "model": "handwritten_example"
+      },
+      "rationale": "Use seeded random queue priorities and run ROQC every second round to test whether cheaper exploration reaches more distinct regions. Restart an empty queue at the current k.",
+      "expected_effects": {
+        "total_gates": "Uncertain: more exploration may compensate for less frequent exploitation.",
+        "cx_gates": "No directional prediction under random queue selection.",
+        "depth": "No directional prediction under random queue selection."
+      },
+      "risks": "Deferred ROQC can miss useful simplifications. Restarting can revisit unproductive states and delay advancing k.",
+      "params": {
+        "greedy_k": 1,
+        "n_branch": 2
+      },
+      "optimizer": "qalm",
+      "optimizer_params": {
+        "kind": "random",
+        "gate_weight": 0,
+        "random_weight": 1,
+        "exploit_every": 2,
+        "restart_on_empty": 1,
+        "max_k": 6,
+        "growth": 0.03
+      }
+    },
+    {
+      "proposal_id": "example_bandit",
+      "source": {
+        "provider": "local",
+        "model": "handwritten_example"
+      },
+      "rationale": "Allocate rewrite-depth strategies with discounted UCB; test whether recent improvement per second guides a short run.",
+      "expected_effects": {
+        "total_gates": "Uncertain; compare directly with the original QALM baseline.",
+        "cx_gates": "May improve, especially under a CX-weighted internal cost; unmeasured.",
+        "depth": "Uncertain; logical depth is measured separately."
+      },
+      "risks": "Illustrative only. Extra search bookkeeping, restricted rewrite paths or worse basins can reduce useful progress at 60 seconds.",
+      "optimizer": "bandit",
+      "optimizer_params": {
+        "discount": 0.9,
+        "ucb_exploration": 1.5,
+        "max_depth": 6
+      },
+      "params": {
+        "two_way": 1
+      }
+    },
+    {
+      "proposal_id": "example_mcts",
+      "source": {
+        "provider": "local",
+        "model": "handwritten_example"
+      },
+      "rationale": "Use bounded UCT and progressive widening with a narrower rule set; test whether tree reuse compensates for bookkeeping.",
+      "expected_effects": {
+        "total_gates": "Uncertain; compare directly with the original QALM baseline.",
+        "cx_gates": "May improve, especially under a CX-weighted internal cost; unmeasured.",
+        "depth": "Uncertain; logical depth is measured separately."
+      },
+      "risks": "Illustrative only. Extra search bookkeeping, restricted rewrite paths or worse basins can reduce useful progress at 60 seconds.",
+      "optimizer": "mcts",
+      "optimizer_params": {
+        "uct_exploration": 1.5,
+        "widening_exponent": 0.6,
+        "tree_limit": 1000,
+        "restart_interval": 32
+      },
+      "params": {
+        "fixed_k": 3,
+        "strictly_reducing": 1
+      }
+    },
+    {
+      "proposal_id": "example_vns",
+      "source": {
+        "provider": "local",
+        "model": "handwritten_example"
+      },
+      "rationale": "Try progressively deeper local and global neighborhoods, resetting after improvement.",
+      "expected_effects": {
+        "total_gates": "Uncertain; compare directly with the original QALM baseline.",
+        "cx_gates": "May improve, especially under a CX-weighted internal cost; unmeasured.",
+        "depth": "Uncertain; logical depth is measured separately."
+      },
+      "risks": "Illustrative only. Extra search bookkeeping, restricted rewrite paths or worse basins can reduce useful progress at 60 seconds.",
+      "optimizer": "vns",
+      "optimizer_params": {
+        "min_depth": 2,
+        "max_depth": 6,
+        "depth_step": 2,
+        "trials_per_neighborhood": 3,
+        "global_neighborhood": 1
+      },
+      "params": {
+        "greedy_k": 1,
+        "local_only": 0,
+        "exp_increase": 1
+      }
+    },
+    {
+      "proposal_id": "example_annealing",
+      "source": {
+        "provider": "local",
+        "model": "handwritten_example"
+      },
+      "rationale": "Explore post-ROQC basins using a CX-weighted internal objective while retaining the common total-gate ranking.",
+      "expected_effects": {
+        "total_gates": "Uncertain; compare directly with the original QALM baseline.",
+        "cx_gates": "May improve, especially under a CX-weighted internal cost; unmeasured.",
+        "depth": "Uncertain; logical depth is measured separately."
+      },
+      "risks": "Illustrative only. Extra search bookkeeping, restricted rewrite paths or worse basins can reduce useful progress at 60 seconds.",
+      "optimizer": "annealing",
+      "optimizer_params": {
+        "initial_temperature": 0,
+        "temperature_scale": 0.03,
+        "minimum_temperature": 1,
+        "cooling_ratio": 0.01,
+        "proposal_depth": 3,
+        "max_depth": 6,
+        "proposals_per_pass": 10
+      },
+      "params": {
+        "cost_mode": 1
+      }
+    }
+  ]
+}

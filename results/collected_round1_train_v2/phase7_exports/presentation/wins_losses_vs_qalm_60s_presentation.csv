@@ -1,0 +1,16 @@
+Rank,Heuristic,Optimizer,Wins,Losses,Ties,Circuits
+1,Sol_annealing_cool_local_basins,annealing,70,5,75,150
+2,Neon_bandit_ducb_adaptive,bandit,67,15,68,150
+3,Neon_qalm_static_twoway,qalm,62,4,84,150
+4,Neon_annealing_multiscale_hop,annealing,56,14,80,150
+5,Opus_annealing_fixedk_lowtemp,annealing,50,14,86,150
+6,Sol_mcts_delayed_widening,mcts,47,19,84,150
+7,Neon_vns_hybrid_escape,vns,43,22,85,150
+8,Sol_vns_short_global_sweep,vns,41,35,74,150
+9,Neon_qalm_stall_guided,qalm,37,39,74,150
+10,Opus_mcts_fixedk_restart_enqueue,mcts,36,21,93,150
+11,Opus_qalm_stall_reducing,qalm,35,13,102,150
+12,Opus_bandit_local_global_depth,bandit,33,14,103,150
+13,Sol_bandit_selective_global,bandit,20,21,109,150
+14,Opus_vns_global_fallback,vns,12,32,106,150
+15,Sol_qalm_narrow_static,qalm,2,36,112,150

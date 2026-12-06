@@ -1,0 +1,4 @@
+metric,label,mean_reduction_pct
+total,Mean Gate Reduction,2.196182055443322
+cx,Mean CNOT Reduction,3.4584677576674325
+depth,Mean Depth Reduction,-1.4320635233041188

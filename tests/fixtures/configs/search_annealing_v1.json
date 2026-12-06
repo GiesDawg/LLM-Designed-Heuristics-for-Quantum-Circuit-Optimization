@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "policy_id": "search_annealing_v1",
+  "split_id": "phase4_screen_v1",
+  "max_qubits": 20,
+  "budget_s": 30,
+  "seeds": [
+    7
+  ],
+  "params": {
+    "greedy_k": 2,
+    "n_pool": 1,
+    "n_branch": 3,
+    "repeat_tol": 1.5,
+    "exp_increase": 0,
+    "strictly_reducing": 0,
+    "local_only": 1,
+    "two_way": 0,
+    "fixed_k": 0,
+    "enqueue": 0,
+    "cost_mode": 0
+  },
+  "resources": {
+    "workers": 1,
+    "optimizer_threads": 1,
+    "memory_limit_gib": 8,
+    "watchdog_allowance_s": 60,
+    "verification_timeout_s": 120
+  },
+  "policy": {
+    "kind": "default"
+  },
+  "optimizer": "annealing",
+  "optimizer_params": {
+    "initial_temperature": 0.0,
+    "temperature_scale": 0.05,
+    "minimum_temperature": 1.0,
+    "cooling_ratio": 0.001,
+    "proposal_depth": 0,
+    "max_depth": 0,
+    "proposals_per_pass": 0
+  }
+}

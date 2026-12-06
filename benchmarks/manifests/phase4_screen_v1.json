@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "suite_id": "phase4_screen_v1",
+  "purpose": "screen; family-group partition",
+  "selection": "phase4_family_split_v1; explicit family map; exact hash deduplication; no outcome-based selection",
+  "circuits": [
+    {
+      "name": "gf2^4_mult",
+      "path": "circuit/nam_circs/gf2^4_mult.qasm",
+      "sha256": "aac240d9414afc35eb927d0e2154f7558f8c184d46d7777a4606e468421ede53",
+      "n_qubits": 12,
+      "total": 225,
+      "cx": 99,
+      "suite": "S26",
+      "family_group": "finite_field_multiplier"
+    },
+    {
+      "name": "mod_mult_55",
+      "path": "circuit/nam_circs/mod_mult_55.qasm",
+      "sha256": "dc42c2d600907cbba3b284398a0e5f4f456da765f87339e6b6763a0c799dd388",
+      "n_qubits": 9,
+      "total": 119,
+      "cx": 48,
+      "suite": "S26",
+      "family_group": "modular_arithmetic"
+    },
+    {
+      "name": "barenco_tof_3",
+      "path": "circuit/nam_circs/barenco_tof_3.qasm",
+      "sha256": "e6fb69e39cb232e5551322f10cbf9ef48852882dce8233f226db0e8126aabc92",
+      "n_qubits": 5,
+      "total": 58,
+      "cx": 24,
+      "suite": "S26",
+      "family_group": "multi_control_toffoli"
+    },
+    {
+      "name": "qaoa_5",
+      "path": "benchmarks/guoq_nam_rz/qaoa_5.qasm",
+      "sha256": "452f1c0994472fa67ae593b8b532188dd871c38cc582b7aa1ba61dd7cfdf8fc2",
+      "n_qubits": 5,
+      "total": 285,
+      "cx": 42,
+      "suite": "S248",
+      "family_group": "qaoa"
+    },
+    {
+      "name": "4gt4-v0_78",
+      "path": "benchmarks/guoq_nam_rz/4gt4-v0_78.qasm",
+      "sha256": "da672d276962d1b97c7d7506f02471f60edf7d991da8b530ab92925fca7c3639",
+      "n_qubits": 16,
+      "total": 347,
+      "cx": 109,
+      "suite": "S248",
+      "family_group": "reversible_comparators"
+    },
+    {
+      "name": "graycode6_47",
+      "path": "benchmarks/guoq_nam_rz/graycode6_47.qasm",
+      "sha256": "309c83da1fc07b9060d03fd6b7a6a33353162142e41ba37c63bd9d813c7f0260",
+      "n_qubits": 16,
+      "total": 5,
+      "cx": 5,
+      "suite": "S248",
+      "family_group": "reversible_misc_conservative"
+    },
+    {
+      "name": "TFIM_step_10_4",
+      "path": "benchmarks/guoq_nam_rz/TFIM_step_10_4.qasm",
+      "sha256": "5a07b243219ddee1de63ad59626c714a9feea6cf77908f3e984add554203b3dd",
+      "n_qubits": 4,
+      "total": 312,
+      "cx": 12,
+      "suite": "S248",
+      "family_group": "spin_simulation"
+    }
+  ]
+}

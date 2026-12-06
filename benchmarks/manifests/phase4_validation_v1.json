@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "suite_id": "phase4_validation_v1",
+  "purpose": "validation; family-group partition",
+  "selection": "phase4_family_split_v1; explicit family map; exact hash deduplication; no outcome-based selection",
+  "circuits": [
+    {
+      "name": "adder_4",
+      "path": "benchmarks/guoq_nam_rz/adder_4.qasm",
+      "sha256": "5d711a4e575a255629966070336fd288d5a14ea9dab4694f15f486d602b3d801",
+      "n_qubits": 4,
+      "total": 267,
+      "cx": 24,
+      "suite": "S248",
+      "family_group": "adders"
+    },
+    {
+      "name": "adder_9",
+      "path": "benchmarks/guoq_nam_rz/adder_9.qasm",
+      "sha256": "ba6c7eba1754d5064b98baf76a56257b2725e8bb3f9dc2ce331ff6b9968fbf6a",
+      "n_qubits": 9,
+      "total": 226,
+      "cx": 98,
+      "suite": "S248",
+      "family_group": "adders"
+    },
+    {
+      "name": "S26__csla_mux_3",
+      "path": "circuit/nam_circs/csla_mux_3.qasm",
+      "sha256": "0bcf835df8584ab10127e60b20ffc091cbd60107149676a317b00198c48c28c3",
+      "n_qubits": 15,
+      "total": 170,
+      "cx": 80,
+      "suite": "S26",
+      "family_group": "adders"
+    },
+    {
+      "name": "S248__csla_mux_3",
+      "path": "benchmarks/guoq_nam_rz/csla_mux_3.qasm",
+      "sha256": "bd15be34bf586f12b47619b215e617013c8606bcd1d84e8d38f396b502640c73",
+      "n_qubits": 15,
+      "total": 170,
+      "cx": 80,
+      "suite": "S248",
+      "family_group": "adders"
+    },
+    {
+      "name": "S26__rc_adder_6",
+      "path": "circuit/nam_circs/rc_adder_6.qasm",
+      "sha256": "7c255071adeb4dc61d8bdd15522485a17449af7f84f4291ba8ac8208252fbda9",
+      "n_qubits": 14,
+      "total": 200,
+      "cx": 93,
+      "suite": "S26",
+      "family_group": "adders"
+    },
+    {
+      "name": "S248__rc_adder_6",
+      "path": "benchmarks/guoq_nam_rz/rc_adder_6.qasm",
+      "sha256": "5384822cfbf77fbad03c8aa1259d6abc44266ded5242da51ec9d26cb154630fa",
+      "n_qubits": 14,
+      "total": 200,
+      "cx": 93,
+      "suite": "S248",
+      "family_group": "adders"
+    },
+    {
+      "name": "S26__vbe_adder_3",
+      "path": "circuit/nam_circs/vbe_adder_3.qasm",
+      "sha256": "dd404097d3af94cc126391265a4710694e99fa6b3c9008ddcb17cb1ff36f6bcf",
+      "n_qubits": 10,
+      "total": 150,
+      "cx": 70,
+      "suite": "S26",
+      "family_group": "adders"
+    },
+    {
+      "name": "S248__vbe_adder_3",
+      "path": "benchmarks/guoq_nam_rz/vbe_adder_3.qasm",
+      "sha256": "34400e41a1b03788dca6f70778ba7a80d15d4d195bbbe929be5d1fa0ab0e6398",
+      "n_qubits": 10,
+      "total": 150,
+      "cx": 70,
+      "suite": "S248",
+      "family_group": "adders"
+    },
+    {
+      "name": "grover_pigeon3",
+      "path": "benchmarks/guoq_nam_rz/grover_pigeon3.qasm",
+      "sha256": "6ad0ee3ffb4ad78f86c709f660aaf4acb1ecb3720b204f3222ae543b05a0bbbf",
+      "n_qubits": 6,
+      "total": 25714,
+      "cx": 92,
+      "suite": "S248",
+      "family_group": "grover_search"
+    },
+    {
+      "name": "muliply_5",
+      "path": "benchmarks/guoq_nam_rz/muliply_5.qasm",
+      "sha256": "471d98ca0c7298cdec5388854ef55dfcb41b070e9f25fa44675309b38039b0cd",
+      "n_qubits": 5,
+      "total": 281,
+      "cx": 20,
+      "suite": "S248",
+      "family_group": "integer_multiplier"
+    },
+    {
+      "name": "multiply_10",
+      "path": "benchmarks/guoq_nam_rz/multiply_10.qasm",
+      "sha256": "3ee9cc7d3c7edab810e76c543361c656b81a1f82c2caf54305b64748717bc24b",
+      "n_qubits": 10,
+      "total": 350,
+      "cx": 163,
+      "suite": "S248",
+      "family_group": "integer_multiplier"
+    },
+    {
+      "name": "decod24-bdd_294",
+      "path": "benchmarks/guoq_nam_rz/decod24-bdd_294.qasm",
+      "sha256": "b5978711b99c19a507905353eb22f4b9dfa02bc1e0f16e18a3e4977dc0a283fd",
+      "n_qubits": 16,
+      "total": 145,
+      "cx": 32,
+      "suite": "S248",
+      "family_group": "reversible_decoder"
+    },
+    {
+      "name": "decod24-enable_126",
+      "path": "benchmarks/guoq_nam_rz/decod24-enable_126.qasm",
+      "sha256": "e8763161b96b1e94c3b1d059ac7aefff95144836972000ad2328dcace498dad0",
+      "n_qubits": 16,
+      "total": 506,
+      "cx": 149,
+      "suite": "S248",
+      "family_group": "reversible_decoder"
+    },
+    {
+      "name": "decod24-v0_38",
+      "path": "benchmarks/guoq_nam_rz/decod24-v0_38.qasm",
+      "sha256": "ddd3b554049b8f7dbe2dee01a4862efb501fb225409cbc278d090fc291c6d294",
+      "n_qubits": 16,
+      "total": 83,
+      "cx": 23,
+      "suite": "S248",
+      "family_group": "reversible_decoder"
+    },
+    {
+      "name": "decod24-v1_41",
+      "path": "benchmarks/guoq_nam_rz/decod24-v1_41.qasm",
+      "sha256": "4d99f84e856009355139c579a7cafea12d29d0e1c6cfce2717427058130a53ad",
+      "n_qubits": 16,
+      "total": 141,
+      "cx": 38,
+      "suite": "S248",
+      "family_group": "reversible_decoder"
+    },
+    {
+      "name": "decod24-v2_43",
+      "path": "benchmarks/guoq_nam_rz/decod24-v2_43.qasm",
+      "sha256": "aaa1653e24e10c936053cb54cc2a8822dbcc017fcca0db0f782f2ade5653e904",
+      "n_qubits": 16,
+      "total": 100,
+      "cx": 22,
+      "suite": "S248",
+      "family_group": "reversible_decoder"
+    },
+    {
+      "name": "decod24-v3_45",
+      "path": "benchmarks/guoq_nam_rz/decod24-v3_45.qasm",
+      "sha256": "2319f232c4c298480027c06a95f540c676c32f70ebb6faddd8fcc36842af1e98",
+      "n_qubits": 16,
+      "total": 262,
+      "cx": 64,
+      "suite": "S248",
+      "family_group": "reversible_decoder"
+    },
+    {
+      "name": "rd32-v0_66",
+      "path": "benchmarks/guoq_nam_rz/rd32-v0_66.qasm",
+      "sha256": "6d2c7290ba45b0ec861a913bac918c58064cdcbfc1ae1690b6b7d2738519fabd",
+      "n_qubits": 16,
+      "total": 50,
+      "cx": 16,
+      "suite": "S248",
+      "family_group": "reversible_rd"
+    },
+    {
+      "name": "rd32-v1_68",
+      "path": "benchmarks/guoq_nam_rz/rd32-v1_68.qasm",
+      "sha256": "ef0ff7b84d94ac7ef95a937e5212cd6b67420d60a243e968027a851136d22f8b",
+      "n_qubits": 16,
+      "total": 68,
+      "cx": 16,
+      "suite": "S248",
+      "family_group": "reversible_rd"
+    },
+    {
+      "name": "rd32_270",
+      "path": "benchmarks/guoq_nam_rz/rd32_270.qasm",
+      "sha256": "13b9c5543d89e9c3f3a6676caafd0c199af52f4c72f64a1232dd49b753dd4cbf",
+      "n_qubits": 16,
+      "total": 148,
+      "cx": 36,
+      "suite": "S248",
+      "family_group": "reversible_rd"
+    },
+    {
+      "name": "rd53_130",
+      "path": "benchmarks/guoq_nam_rz/rd53_130.qasm",
+      "sha256": "3222a2bfd2d806f0ec2be0077340bdaf035b45fce66c426ee7dbdf7d476f7949",
+      "n_qubits": 16,
+      "total": 1707,
+      "cx": 448,
+      "suite": "S248",
+      "family_group": "reversible_rd"
+    },
+    {
+      "name": "rd53_131",
+      "path": "benchmarks/guoq_nam_rz/rd53_131.qasm",
+      "sha256": "c599e0774e579366c58f2c4b48f48b90fccc010fd8161d1633d42677b3d74e79",
+      "n_qubits": 16,
+      "total": 829,
+      "cx": 200,
+      "suite": "S248",
+      "family_group": "reversible_rd"
+    },
+    {
+      "name": "rd53_133",
+      "path": "benchmarks/guoq_nam_rz/rd53_133.qasm",
+      "sha256": "9efae7f7d9c131e114775ebe8bdd8016f34034fed65f56d5c6fdd95b9b525d47",
+      "n_qubits": 16,
+      "total": 868,
+      "cx": 256,
+      "suite": "S248",
+      "family_group": "reversible_rd"
+    },
+    {
+      "name": "rd53_135",
+      "path": "benchmarks/guoq_nam_rz/rd53_135.qasm",
+      "sha256": "60d1fd8afd985aec187e9034049e5d22b3d0f0758b40aabf59cc06ab9bfb0618",
+      "n_qubits": 16,
+      "total": 440,
+      "cx": 134,
+      "suite": "S248",
+      "family_group": "reversible_rd"
+    },
+    {
+      "name": "rd53_138",
+      "path": "benchmarks/guoq_nam_rz/rd53_138.qasm",
+      "sha256": "5e699931013aeaa91665628771811bcbed9646f3ebee9e40459169c960e5d45a",
+      "n_qubits": 16,
+      "total": 196,
+      "cx": 60,
+      "suite": "S248",
+      "family_group": "reversible_rd"
+    },
+    {
+      "name": "rd53_251",
+      "path": "benchmarks/guoq_nam_rz/rd53_251.qasm",
+      "sha256": "34ce239d37328ffba8def90bf86f4a1da8b11b699c2d4617e04fff6415af841e",
+      "n_qubits": 16,
+      "total": 1987,
+      "cx": 564,
+      "suite": "S248",
+      "family_group": "reversible_rd"
+    },
+    {
+      "name": "rd53_311",
+      "path": "benchmarks/guoq_nam_rz/rd53_311.qasm",
+      "sha256": "eeb4e68ab94091d8fb6eab08cb26d0a020038198a246858c873e61fb38a7c84e",
+      "n_qubits": 16,
+      "total": 459,
+      "cx": 124,
+      "suite": "S248",
+      "family_group": "reversible_rd"
+    },
+    {
+      "name": "rd73_140",
+      "path": "benchmarks/guoq_nam_rz/rd73_140.qasm",
+      "sha256": "e5c0819d5af611f59b128b2da31a95fe17cb919015e28a0b0fc30a0b4265755c",
+      "n_qubits": 16,
+      "total": 342,
+      "cx": 104,
+      "suite": "S248",
+      "family_group": "reversible_rd"
+    },
+    {
+      "name": "rd73_252",
+      "path": "benchmarks/guoq_nam_rz/rd73_252.qasm",
+      "sha256": "535c1e7980106919ada9bf41e36db495a73df6b352ef059077994142754c968d",
+      "n_qubits": 16,
+      "total": 8153,
+      "cx": 2319,
+      "suite": "S248",
+      "family_group": "reversible_rd"
+    },
+    {
+      "name": "rd84_142",
+      "path": "benchmarks/guoq_nam_rz/rd84_142.qasm",
+      "sha256": "c38ef94e46df62b184297cc3d28c02374855d87a4f581d38fa6d185e1f564be7",
+      "n_qubits": 16,
+      "total": 511,
+      "cx": 154,
+      "suite": "S248",
+      "family_group": "reversible_rd"
+    },
+    {
+      "name": "rd84_253",
+      "path": "benchmarks/guoq_nam_rz/rd84_253.qasm",
+      "sha256": "5d5b5dbe6058b2f1cf92457e6fae0c76f46c7a07c7dae6ce56e4f0d244a5c9cb",
+      "n_qubits": 16,
+      "total": 20778,
+      "cx": 5960,
+      "suite": "S248",
+      "family_group": "reversible_rd"
+    },
+    {
+      "name": "shor_15_7",
+      "path": "benchmarks/guoq_nam_rz/shor_15_7.qasm",
+      "sha256": "1aaffc9a0d2c66b4bb38b92578c28dad1133acbc4a8afbe02ad6874dda64a17c",
+      "n_qubits": 12,
+      "total": 36598,
+      "cx": 14858,
+      "suite": "S248",
+      "family_group": "shor"
+    },
+    {
+      "name": "portfoliovqe_nativegates_ibm_tket_8",
+      "path": "benchmarks/guoq_nam_rz/portfoliovqe_nativegates_ibm_tket_8.qasm",
+      "sha256": "996605db55fe38b535bbd97d1c735a99fc515bae84930c429b45ba5749ee4f16",
+      "n_qubits": 8,
+      "total": 2532,
+      "cx": 84,
+      "suite": "S248",
+      "family_group": "variational_eigensolver"
+    },
+    {
+      "name": "vqe_4",
+      "path": "benchmarks/guoq_nam_rz/vqe_4.qasm",
+      "sha256": "9640639008835a6066379207748d8c7cb20d6c46ff5e305b4e4c6a6767e0fe33",
+      "n_qubits": 4,
+      "total": 857,
+      "cx": 74,
+      "suite": "S248",
+      "family_group": "variational_eigensolver"
+    },
+    {
+      "name": "vqe_nativegates_ibm_tket_8",
+      "path": "benchmarks/guoq_nam_rz/vqe_nativegates_ibm_tket_8.qasm",
+      "sha256": "7dc4e65144ecbf5879abd434a8c9f2af276cc9efb4f2917cd49d339d879e3b0f",
+      "n_qubits": 8,
+      "total": 703,
+      "cx": 14,
+      "suite": "S248",
+      "family_group": "variational_eigensolver"
+    },
+    {
+      "name": "vqe_uccsd_n4",
+      "path": "benchmarks/guoq_nam_rz/vqe_uccsd_n4.qasm",
+      "sha256": "717d78aeec757e1b8e7f4d88e7bdc803397bf91e953c1f398748d897f5f657bd",
+      "n_qubits": 4,
+      "total": 892,
+      "cx": 88,
+      "suite": "S248",
+      "family_group": "variational_eigensolver"
+    },
+    {
+      "name": "vqe_uccsd_n6",
+      "path": "benchmarks/guoq_nam_rz/vqe_uccsd_n6.qasm",
+      "sha256": "c76c7990cd6e3a73f1651671f25c83839b4412659d2489950aa48453b331a375",
+      "n_qubits": 6,
+      "total": 8762,
+      "cx": 1052,
+      "suite": "S248",
+      "family_group": "variational_eigensolver"
+    },
+    {
+      "name": "vqe_uccsd_n8",
+      "path": "benchmarks/guoq_nam_rz/vqe_uccsd_n8.qasm",
+      "sha256": "54e060d2b36605619c6cbe0ded624e5999ec47737ffb3e62ab3f079c264b279d",
+      "n_qubits": 8,
+      "total": 39032,
+      "cx": 5488,
+      "suite": "S248",
+      "family_group": "variational_eigensolver"
+    }
+  ]
+}
